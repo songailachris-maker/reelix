@@ -209,13 +209,22 @@ document.querySelectorAll('.reels-track').forEach(track=>{
   [...track.children].forEach(card=>{ const c=card.cloneNode(true); c.setAttribute('aria-hidden','true'); track.appendChild(c); });
 });
 
-// Swap placeholder scenes for real videos where data-video is set
-document.querySelectorAll(".phone[data-video]").forEach(phone => {
+// Put real videos or images into the phones.
+// Each phone has data-video="videos/reelN.mp4". Upload a file with that name and it appears.
+// Images work too: change the name to e.g. videos/reel3.jpg. Missing files keep the drawing.
+document.querySelectorAll('.phone[data-video]').forEach(phone => {
   const src = phone.dataset.video;
   if (!src) return;
-  const v = document.createElement("video");
-  Object.assign(v, { src, muted: true, loop: true, autoplay: true, playsInline: true });
-  v.setAttribute("aria-label", "Example video");
-  phone.querySelector(".screen").prepend(v);
-  phone.classList.add("has-video");
+  const screen = phone.querySelector('.screen');
+  const isImage = /\.(jpe?g|png|webp|avif)$/i.test(src);
+  const el = document.createElement(isImage ? 'img' : 'video');
+  if (isImage) { el.alt = ''; el.loading = 'lazy'; el.className = 'media'; }
+  else {
+    Object.assign(el, { muted: true, loop: true, autoplay: true, playsInline: true, preload: 'metadata' });
+    el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.className = 'media';
+  }
+  el.addEventListener(isImage ? 'load' : 'loadeddata', () => phone.classList.add('has-video'));
+  el.addEventListener('error', () => el.remove());
+  el.src = src;
+  screen.prepend(el);
 });
