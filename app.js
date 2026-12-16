@@ -79,11 +79,8 @@ function updateCost(){
   $('cost-val').textContent=c+' credits';
   $('gen-btn').textContent='Generate video';
 }
-document.querySelectorAll('.seg').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  if(seg.dataset.opt==='duration') duration=+b.dataset.v; else res=b.dataset.v;
-  updateCost();
-})));
+const dSel=$('opt-duration'), rSel=$('opt-res');
+if(dSel){ dSel.addEventListener('change',()=>{ duration=+dSel.value; updateCost(); }); rSel.addEventListener('change',()=>{ res=rSel.value; updateCost(); }); }
 updateCost();
 
 $('url-save').addEventListener('click',saveLink);

@@ -369,3 +369,6 @@
   .cost-note strong{color:var(--blue)}
   .vopts{flex-wrap:wrap}
   @media (max-width:480px){.vopts .seg button{padding:6px 10px}}
+  .psel{-webkit-appearance:none;appearance:none;padding:8px 32px 8px 14px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2315132B' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
+  .psel:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .vopts{flex-wrap:nowrap}

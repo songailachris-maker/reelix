@@ -69,8 +69,10 @@
               </div>
 
               <div class="vopts">
-                <div class="seg" data-opt="duration" role="group" aria-label="Length"><button type="button" aria-pressed="true" data-v="5">5s</button><button type="button" aria-pressed="false" data-v="10">10s</button><button type="button" aria-pressed="false" data-v="15">15s</button><button type="button" aria-pressed="false" data-v="30">30s</button></div>
-                <div class="seg" data-opt="res" role="group" aria-label="Quality"><button type="button" aria-pressed="true" data-v="720p">720p</button><button type="button" aria-pressed="false" data-v="1080p">1080p</button></div>
+                <label class="vh" for="opt-duration">Length</label>
+                <select class="pill psel" id="opt-duration"><option value="5">5s</option><option value="10">10s</option><option value="15">15s</option><option value="30">30s</option></select>
+                <label class="vh" for="opt-res">Quality</label>
+                <select class="pill psel" id="opt-res"><option value="720p">720p</option><option value="1080p">1080p</option></select>
               </div>
               <button class="btn gen-btn" type="submit" id="gen-btn">Generate video</button>
             </div>
