@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing – Reelix</title>
+<meta name="description" content="Reelix plans, credits and top-ups. Pay monthly or yearly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Reelix home"><i aria-hidden="true"></i>reelix</a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="features.html">Features</a>
+      <a href="text-to-video.html">Text to video</a>
+      <a href="index.html#examples">Examples</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="faq.html">FAQ</a>
+      <a href="#join" class="menu-login">Log in</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="login" id="login-btn">Log in</button>
+      <a class="link start" href="index.html#generator">Get started</a>
+      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <p class="nav-note" id="nav-note" role="status" hidden>Accounts open with early access. <a href="#join">Join the waitlist</a> to get yours first.</p>
+</header>
+
+<main id="top">
+  <!-- PRICING -->
+  <section class="block pricing page-top" id="pricing">
+    <div class="wrap">
+      <h2>Simple plans, paid in credits</h2>
+      <p class="intro">Every plan comes with monthly credits. Spend them on images or videos, however you like. Try your first image free.</p>
+
+      <div class="billing" role="radiogroup" aria-label="Billing period">
+        <button type="button" role="radio" aria-checked="false" data-period="monthly">Monthly</button>
+        <button type="button" role="radio" aria-checked="true" data-period="yearly">Yearly <span class="save">Save 20%</span></button>
+      </div>
+
+      <div class="plans">
+        <div class="plan">
+          <h3>Starter</h3>
+          <p class="price"><strong data-m="19" data-y="15">€15</strong> / month</p>
+          <p class="billed" data-m="Billed monthly" data-y="€180 billed yearly">€180 billed yearly</p>
+          <p class="credits">120 credits / month</p>
+          <ul>
+            <li>120 standard images, or 60 HD images</li>
+            <li>URL to image and text to image</li>
+            <li>All formats, from 1:1 to 21:9</li>
+            <li>Download without watermark</li>
+          </ul>
+          <a class="btn plan-btn" href="#" data-plan="starter" data-checkout="starter_yearly">Choose Starter</a>
+        </div>
+        <div class="plan featured">
+          <p class="tag">Most popular</p>
+          <h3>Pro</h3>
+          <p class="price"><strong data-m="49" data-y="39">€39</strong> / month</p>
+          <p class="billed" data-m="Billed monthly" data-y="€468 billed yearly">€468 billed yearly</p>
+          <p class="credits">350 credits / month</p>
+          <ul>
+            <li>350 standard images, or 26 short videos</li>
+            <li>Everything in Starter</li>
+            <li>720p video when it launches</li>
+            <li>4K images</li>
+          </ul>
+          <a class="btn plan-btn" href="#" data-plan="pro" data-checkout="pro_yearly">Choose Pro</a>
+        </div>
+        <div class="plan">
+          <h3>Business</h3>
+          <p class="price"><strong id="biz-price">€79</strong> / month</p>
+          <p class="billed" id="biz-billed">€948 billed yearly</p>
+          <p class="credits" id="biz-credits">800 credits / month</p>
+          <div class="tier">
+            <label for="biz-tier" class="vh">Business credits per month</label>
+            <input type="range" id="biz-tier" min="0" max="2" step="1" value="0" aria-valuetext="800 credits per month">
+            <div class="tier-labels" aria-hidden="true"><span data-i="0">800</span><span data-i="1">1,600</span><span data-i="2">3,200</span></div>
+          </div>
+          <ul>
+            <li id="biz-li">800 standard images, or 61 short videos</li>
+            <li>Everything in Pro</li>
+            <li>1080p and premium video</li>
+            <li>Priority generation</li>
+          </ul>
+          <a class="btn plan-btn" href="#" id="biz-btn" data-checkout="business_800_yearly">Choose Business</a>
+        </div>
+              <div class="plan enterprise">
+          <h3>Enterprise</h3>
+          <p class="price"><strong class="custom">Custom</strong></p>
+          <p class="billed">Monthly or yearly invoice</p>
+          <p class="credits">Volume credits</p>
+          <ul>
+            <li>Everything in Business</li>
+            <li>Team seats and shared credits</li>
+            <li>Volume pricing on credits</li>
+            <li>Invoice payment and a dedicated contact</li>
+          </ul>
+          <a class="btn plan-btn" href="mailto:hello@getreelix.xyz?subject=Reelix%20Enterprise">Talk to us</a>
+        </div>
+      </div>
+
+      <div class="pricing-more">
+        <div class="chart">
+          <h3>What a month of credits makes</h3>
+          <div class="chart-tabs" role="tablist" aria-label="Show plan">
+            <button type="button" role="tab" aria-selected="false" data-show="starter">Starter</button>
+            <button type="button" role="tab" aria-selected="true" data-show="pro">Pro</button>
+            <button type="button" role="tab" aria-selected="false" data-show="business">Business</button>
+            <button type="button" role="tab" aria-selected="false" data-show="enterprise">Enterprise</button>
+          </div>
+          <div class="chart-scroll">
+          <table id="chart-table" data-show="pro">
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col" class="cr-h">Credits each</th><th scope="col" class="p-starter">Starter<span>120 credits</span></th><th scope="col" class="p-pro hl">Pro<span>350 credits</span></th><th scope="col" class="p-business">Business<span>800 credits</span></th><th scope="col" class="p-enterprise">Enterprise<span>Custom</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Standard image<span>Nano Banana · 1K</span></th><td class="cr">1</td><td class="p-starter">120</td><td class="p-pro hl">350</td><td class="p-business">800</td><td class="p-enterprise">Custom</td></tr>
+              <tr><th scope="row">HD image<span>Nano Banana 2 · 1K</span></th><td class="cr">2</td><td class="p-starter">60</td><td class="p-pro hl">175</td><td class="p-business">400</td><td class="p-enterprise">Custom</td></tr>
+              <tr><th scope="row">4K image<span>Nano Banana 2 · 4K</span></th><td class="cr">4</td><td class="p-starter">—</td><td class="p-pro hl">87</td><td class="p-business">200</td><td class="p-enterprise">Custom</td></tr>
+              <tr><th scope="row">Video<span>Wan 3.0 · 720p · 5s</span></th><td class="cr">13</td><td class="p-starter">—</td><td class="p-pro hl">26</td><td class="p-business">61</td><td class="p-enterprise">Custom</td></tr>
+              <tr><th scope="row">Full HD video<span>Wan 3.0 · 1080p · 5s</span></th><td class="cr">25</td><td class="p-starter">—</td><td class="p-pro hl">—</td><td class="p-business">32</td><td class="p-enterprise">Custom</td></tr>
+              <tr><th scope="row">Premium video<span>Seedance 2.5 · 720p · 5s</span></th><td class="cr">30</td><td class="p-starter">—</td><td class="p-pro hl">—</td><td class="p-business">26</td><td class="p-enterprise">Custom</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="fine">Counts are per month if you spend all your credits on one type. Longer videos use more credits: 2.5 credits per second at 720p, 5 per second at 1080p. A dash means the model needs a higher plan. You'll always see the cost before you generate.</p>
+        </div>
+        <div class="topups">
+          <h3>Top up for less as a subscriber</h3>
+          <p class="fine">Ran out before the month ends? While your plan is active, extra credits cost up to 42% less than the regular price of €0.20 per credit. Top-up credits don't expire while your plan is active.</p>
+          <div class="packs">
+            <a class="pack" href="#" data-checkout="topup100"><strong>100 credits</strong><span class="pp"><s>€20</s><b>€15</b><em>Save 25%</em></span></a>
+            <a class="pack" href="#" data-checkout="topup300"><strong>300 credits</strong><span class="pp"><s>€60</s><b>€39</b><em>Save 35%</em></span></a>
+            <a class="pack" href="#" data-checkout="topup600"><strong>600 credits</strong><span class="pp"><s>€120</s><b>€69</b><em>Save 42%</em></span></a>
+          </div>
+          <p class="fine">No plan? You can still buy credits at the regular price of €0.20 each.</p>
+        </div>
+      </div>
+      <p class="pay-note" id="pay-note" role="status" hidden>Subscriptions open soon. <a href="#join">Join the waitlist</a> and we'll email you when you can subscribe.</p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="block final" id="join">
+    <div class="wrap">
+      <h2><span class="cap">Get your first videos free</span></h2>
+      <p class="intro">Join the waitlist and we'll invite you as soon as early access opens.</p>
+      <form class="form" data-waitlist>
+        <label for="email2" style="position:absolute;left:-9999px">Email</label>
+        <input id="email2" type="email" name="email" placeholder="you@yourstore.com" required autocomplete="email">
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p class="form-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Reelix</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="features.html">Features</a>
+      <a href="text-to-video.html">Text to video</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">FAQ</a>
+      <a href="mailto:hello@getreelix.xyz">hello@getreelix.xyz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

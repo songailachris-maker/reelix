@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to video – Reelix</title>
+<meta name="description" content="Describe a scene and Reelix makes a short vertical video ad for TikTok, Reels and Meta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Reelix home"><i aria-hidden="true"></i>reelix</a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="features.html">Features</a>
+      <a href="text-to-video.html" aria-current="page">Text to video</a>
+      <a href="index.html#examples">Examples</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">FAQ</a>
+      <a href="#join" class="menu-login">Log in</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="login" id="login-btn">Log in</button>
+      <a class="link start" href="index.html#generator">Get started</a>
+      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <p class="nav-note" id="nav-note" role="status" hidden>Accounts open with early access. <a href="#join">Join the waitlist</a> to get yours first.</p>
+</header>
+
+<main id="top">
+  <!-- TEXT TO VIDEO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Turn a few words into a video ad</h1>
+        <p class="lede">Describe the scene, add your product link, and Reelix makes a short video for TikTok, Reels and ads.</p>
+      </div>
+
+      <div class="gen" id="generator">
+
+        <form class="gen-form" id="gen-form" data-kind="video" novalidate>
+          <div class="pbox">
+            <div class="field" data-for="text">
+              <label for="gen-text" class="vh">Describe the video</label>
+              <textarea id="gen-text" rows="3" placeholder="Describe the video, e.g. a woman unboxing our serum at her bathroom sink, talking to camera. Add your product link for better results."></textarea>
+              <div class="url-inline" id="url-inline" hidden>
+                <input id="gen-text-url" type="url" placeholder="https://yourstore.com/products/..." aria-label="Product link">
+                <button type="button" class="mini" id="url-save">Add</button>
+              </div>
+            </div>
+
+            <div class="bar">
+              <button type="button" class="pill addurl" id="add-url"><span aria-hidden="true">+</span> Add URL</button>
+              <span class="chip" id="url-chip" hidden><span id="url-chip-text"></span><button type="button" aria-label="Remove link" id="url-remove">×</button></span>
+
+              <div class="ratio-wrap">
+                <button type="button" class="pill ratio-btn" id="ratio-btn" aria-haspopup="true" aria-expanded="false">
+                  <i class="ri" id="ratio-icon" style="--w:9;--h:16"></i><span id="ratio-label">9:16</span><span class="caret" aria-hidden="true"></span>
+                </button>
+                <div class="ratio-pop" id="ratio-pop" hidden>
+                  <p class="ratio-title">Aspect ratio</p>
+                  <div class="ratio-grid" role="listbox" aria-label="Aspect ratio" data-ratios="9:16,16:9,1:1,4:5"></div>
+                </div>
+              </div>
+
+              <div class="vopts">
+                <div class="seg" data-opt="duration" role="group" aria-label="Length"><button type="button" aria-pressed="true" data-v="5">5s</button><button type="button" aria-pressed="false" data-v="10">10s</button></div>
+                <div class="seg" data-opt="res" role="group" aria-label="Quality"><button type="button" aria-pressed="true" data-v="720p">720p</button><button type="button" aria-pressed="false" data-v="1080p">1080p</button></div>
+              </div>
+              <button class="btn gen-btn" type="submit" id="gen-btn">Generate video</button>
+            </div>
+          </div>
+          <p class="cost-note">This video uses <strong id="cost-val">13 credits</strong>. 1080p needs the Business plan.</p>
+          <p class="gen-error" id="gen-error" role="alert"></p>
+        </form>
+
+        <!-- shown after Generate, until the AI is connected -->
+        <div class="gen-result" id="gen-result" hidden>
+          <div class="gen-progress" aria-hidden="true"><span></span></div>
+          <p class="gen-result-title">Video generation opens soon</p>
+          <p class="gen-result-text">Reelix is in early access. Leave your email and we'll let you know when you can create this.</p>
+          <form class="form gen-wait" data-waitlist>
+            <input type="hidden" name="mode" id="w-mode">
+            <input type="hidden" name="request" id="w-request">
+            <input type="hidden" name="ratio" id="w-ratio">
+            <input type="hidden" name="link" id="w-link">
+            <input type="hidden" name="video" id="w-video">
+            <label for="email0" style="position:absolute;left:-9999px">Email</label>
+            <input id="email0" type="email" name="email" placeholder="you@yourstore.com" required autocomplete="email">
+            <button class="btn" type="submit">Join the waitlist</button>
+          </form>
+          <p class="form-note" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!--
+        EXAMPLE VIDEOS
+        To show a real video, put the file next to this page (e.g. videos/serum.mp4)
+        and set data-video on the phone, like: data-video="videos/serum.mp4"
+      -->
+      <div class="phones" aria-label="Example Reelix videos">
+        <div class="phone p1" data-video="">
+          <div class="screen">
+            <div class="scene s1"><div class="prod bottle"></div></div>
+            <p class="shot-cap"><span class="cap">ok this serum actually works??</span></p>
+            <div class="rail" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="handle">@glowbottle</p>
+          </div>
+        </div>
+        <div class="phone p2" data-video="">
+          <div class="screen">
+            <div class="scene s2"><div class="prod cup"></div></div>
+            <p class="shot-cap"><span class="cap">best flat white in town, not even close</span></p>
+            <div class="rail" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="handle">@cornercafe</p>
+          </div>
+        </div>
+        <div class="phone p3" data-video="">
+          <div class="screen">
+            <div class="scene s3"><div class="prod candle"></div></div>
+            <p class="shot-cap"><span class="cap">POV: your room smells like a spa now</span></p>
+            <div class="rail" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="handle">@softwick</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="block final" id="join">
+    <div class="wrap">
+      <h2><span class="cap">Get your first videos free</span></h2>
+      <p class="intro">Join the waitlist and we'll invite you as soon as early access opens.</p>
+      <form class="form" data-waitlist>
+        <label for="email2" style="position:absolute;left:-9999px">Email</label>
+        <input id="email2" type="email" name="email" placeholder="you@yourstore.com" required autocomplete="email">
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p class="form-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Reelix</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="features.html">Features</a>
+      <a href="text-to-video.html">Text to video</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">FAQ</a>
+      <a href="mailto:hello@getreelix.xyz">hello@getreelix.xyz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
