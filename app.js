@@ -204,6 +204,11 @@ updateBusiness();
 const ctabs=[...document.querySelectorAll('.chart-tabs button')], ctable=document.getElementById('chart-table');
 if (ctable) ctabs.forEach(t=>t.addEventListener('click',()=>{ ctable.dataset.show=t.dataset.show; ctabs.forEach(x=>x.setAttribute('aria-selected',x===t)); }));
 
+// Example reels: repeat the set once so the carousel loops seamlessly
+document.querySelectorAll('.reels-track').forEach(track=>{
+  [...track.children].forEach(card=>{ const c=card.cloneNode(true); c.setAttribute('aria-hidden','true'); track.appendChild(c); });
+});
+
 // Swap placeholder scenes for real videos where data-video is set
 document.querySelectorAll(".phone[data-video]").forEach(phone => {
   const src = phone.dataset.video;

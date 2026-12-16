@@ -372,3 +372,30 @@
   .psel{-webkit-appearance:none;appearance:none;padding:8px 32px 8px 14px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2315132B' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
   .psel:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .vopts{flex-wrap:nowrap}
+
+  /* ---------- Example reels carousel ---------- */
+  .reels{width:100%;overflow:hidden;margin-top:56px;padding:12px 0 96px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .reels-track{display:flex;gap:24px;width:max-content;padding-left:24px}
+  .reel.phone{position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:0;flex:none;width:210px;animation:none;box-shadow:0 14px 28px rgba(10,10,70,.28)}
+  .reel .shot-cap{top:20%}
+  .reel:nth-child(odd){transform:rotate(-2deg)}
+  .reel:nth-child(even){transform:rotate(2deg) translateY(14px)}
+  .s4{background:linear-gradient(170deg,#FFE9B8 0%,#F2C46B 100%)}
+  .s5{background:linear-gradient(170deg,#D7ECFF 0%,#8FBDEB 100%)}
+  .s6{background:linear-gradient(170deg,#FFE0EC 0%,#F2A3C0 100%)}
+  .s7{background:linear-gradient(170deg,#F3E3D3 0%,#D2A887 100%)}
+  .s8{background:linear-gradient(170deg,#E2F3D6 0%,#A9D58C 100%)}
+  .box{width:110px;height:80px;background:rgba(255,255,255,.88);border-radius:8px}
+  .box::before{content:"";position:absolute;left:-6px;right:-6px;top:-14px;height:18px;background:rgba(255,255,255,.95);border-radius:6px}
+  .jar{width:84px;height:96px;background:rgba(255,255,255,.88);border-radius:18px}
+  .jar::before{content:"";position:absolute;left:8px;right:8px;top:-16px;height:18px;background:var(--ink);border-radius:6px}
+  .tube{width:48px;height:130px;background:rgba(255,255,255,.88);border-radius:10px 10px 22px 22px}
+  .tube::before{content:"";position:absolute;left:50%;bottom:-16px;width:30px;height:18px;margin-left:-15px;background:var(--ink);border-radius:4px}
+  @media (prefers-reduced-motion:no-preference){
+    .reels-track{animation:reels 60s linear infinite}
+    .reels:hover .reels-track,.reels:focus-within .reels-track{animation-play-state:paused}
+    @keyframes reels{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  }
+  @media (prefers-reduced-motion:reduce){.reels{overflow-x:auto}}
+  @media (max-width:600px){.reel.phone{width:160px}.reels-track{gap:16px}.reels{margin-top:40px;padding-bottom:48px}.reel .shot-cap{font-size:14px}}
