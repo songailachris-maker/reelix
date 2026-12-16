@@ -367,3 +367,5 @@
   .vopts .seg button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
   .cost-note{font-size:14px;color:#6B6885;padding:0 14px;margin-top:10px}
   .cost-note strong{color:var(--blue)}
+  .vopts{flex-wrap:wrap}
+  @media (max-width:480px){.vopts .seg button{padding:6px 10px}}
