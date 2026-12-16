@@ -407,3 +407,14 @@
   .dd-grid{grid-template-columns:1fr}
   .ratio-opt small{margin-left:auto;font-size:13px;font-weight:500;color:rgba(255,255,255,.55)}
   @media (max-width:600px){.dd-pop{width:auto}.dd-grid{grid-template-columns:1fr}}
+
+  /* 6 menu items: switch to the ☰ menu below 1120px */
+  .menu a,.login,.nav a.start{white-space:nowrap}
+  @media (max-width:1120px){
+    .menu{display:none;position:absolute;left:0;right:0;top:72px;margin:0;flex-direction:column;gap:0;background:var(--blue);padding:8px 16px 20px;border-bottom:1px solid rgba(255,255,255,.15)}
+    .menu.open{display:flex}
+    .menu a{font-size:20px;padding:14px 12px;border-radius:12px}
+    .burger{display:flex}
+    .nav .wrap{position:relative;justify-content:space-between}
+    .nav-actions{margin-left:auto}
+  }
