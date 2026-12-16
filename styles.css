@@ -418,3 +418,4 @@
     .nav .wrap{position:relative;justify-content:space-between}
     .nav-actions{margin-left:auto}
   }
+  .has-video .shot-cap{top:auto;bottom:16%}
