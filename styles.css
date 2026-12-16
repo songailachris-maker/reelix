@@ -401,3 +401,9 @@
   }
   @media (prefers-reduced-motion:reduce){.reels{overflow-x:auto}}
   @media (max-width:600px){.reel.phone{width:160px}.reels-track{gap:16px}.reels{margin-top:40px;padding-bottom:48px}.reel .shot-cap{font-size:14px}}
+
+  /* Length / quality dropdowns */
+  .dd-pop{width:220px}
+  .dd-grid{grid-template-columns:1fr}
+  .ratio-opt small{margin-left:auto;font-size:13px;font-weight:500;color:rgba(255,255,255,.55)}
+  @media (max-width:600px){.dd-pop{width:auto}.dd-grid{grid-template-columns:1fr}}

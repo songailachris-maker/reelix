@@ -77,10 +77,30 @@ function updateCost(){
   if(kind!=='video') return;
   const c=Math.ceil(duration*PER_SEC[res]);
   $('cost-val').textContent=c+' credits';
+  document.querySelectorAll('[data-cost]').forEach(el=>el.textContent=Math.ceil(+el.dataset.cost*PER_SEC[res])+' credits');
   $('gen-btn').textContent='Generate video';
 }
-const dSel=$('opt-duration'), rSel=$('opt-res');
-if(dSel){ dSel.addEventListener('change',()=>{ duration=+dSel.value; updateCost(); }); rSel.addEventListener('change',()=>{ res=rSel.value; updateCost(); }); }
+// Length and quality dropdowns (same look as the aspect ratio picker)
+const dds=[...document.querySelectorAll('.dd')];
+function closeDd(dd){ dd.querySelector('.dd-pop').hidden=true; dd.querySelector('.dd-btn').setAttribute('aria-expanded','false'); }
+dds.forEach(dd=>{
+  const btn=dd.querySelector('.dd-btn'), pop=dd.querySelector('.dd-pop');
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const open=pop.hidden;
+    dds.forEach(closeDd); if(!$('ratio-pop').hidden){ $('ratio-pop').hidden=true; $('ratio-btn').setAttribute('aria-expanded','false'); }
+    pop.hidden=!open; btn.setAttribute('aria-expanded',open);
+    if(open) pop.querySelector('[aria-selected="true"]').focus();
+  });
+  pop.querySelectorAll('.ratio-opt').forEach(o=>o.addEventListener('click',()=>{
+    pop.querySelectorAll('.ratio-opt').forEach(x=>x.setAttribute('aria-selected',x===o));
+    dd.querySelector('.dd-label').textContent=o.firstChild.textContent;
+    if(dd.dataset.dd==='duration') duration=+o.dataset.v; else res=o.dataset.v;
+    updateCost(); closeDd(dd); btn.focus();
+  }));
+});
+document.addEventListener('click',e=>{ dds.forEach(dd=>{ if(!dd.contains(e.target)) closeDd(dd); }); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') dds.forEach(dd=>{ if(!dd.querySelector('.dd-pop').hidden){ closeDd(dd); dd.querySelector('.dd-btn').focus(); } }); });
 updateCost();
 
 $('url-save').addEventListener('click',saveLink);
@@ -104,7 +124,7 @@ ratios.forEach(r=>{
   grid.appendChild(b);
 });
 function closePop(){ pop.hidden=true; rbtn.setAttribute('aria-expanded','false'); }
-rbtn.addEventListener('click',e=>{ e.stopPropagation(); const open=pop.hidden; pop.hidden=!open; rbtn.setAttribute('aria-expanded',open); if(open) grid.querySelector('[aria-selected="true"]').focus(); });
+rbtn.addEventListener('click',e=>{ e.stopPropagation(); document.querySelectorAll('.dd').forEach(dd=>{ dd.querySelector('.dd-pop').hidden=true; dd.querySelector('.dd-btn').setAttribute('aria-expanded','false'); }); const open=pop.hidden; pop.hidden=!open; rbtn.setAttribute('aria-expanded',open); if(open) grid.querySelector('[aria-selected="true"]').focus(); });
 document.addEventListener('click',e=>{ if(!pop.hidden && !pop.contains(e.target)) closePop(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !pop.hidden){ closePop(); rbtn.focus(); } });
 

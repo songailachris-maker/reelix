@@ -69,10 +69,28 @@
               </div>
 
               <div class="vopts">
-                <label class="vh" for="opt-duration">Length</label>
-                <select class="pill psel" id="opt-duration"><option value="5">5s</option><option value="10">10s</option><option value="15">15s</option><option value="30">30s</option></select>
-                <label class="vh" for="opt-res">Quality</label>
-                <select class="pill psel" id="opt-res"><option value="720p">720p</option><option value="1080p">1080p</option></select>
+                <div class="ratio-wrap dd" data-dd="duration">
+                  <button type="button" class="pill dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Length"><span class="dd-label">5s</span><span class="caret" aria-hidden="true"></span></button>
+                  <div class="ratio-pop dd-pop" hidden>
+                    <p class="ratio-title">Length</p>
+                    <div class="ratio-grid dd-grid" role="listbox" aria-label="Length">
+                      <button type="button" class="ratio-opt" role="option" aria-selected="true" data-v="5">5s<small data-cost="5"></small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="10">10s<small data-cost="10"></small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="15">15s<small data-cost="15"></small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="30">30s<small data-cost="30"></small></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ratio-wrap dd" data-dd="res">
+                  <button type="button" class="pill dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Quality"><span class="dd-label">720p</span><span class="caret" aria-hidden="true"></span></button>
+                  <div class="ratio-pop dd-pop" hidden>
+                    <p class="ratio-title">Quality</p>
+                    <div class="ratio-grid dd-grid" role="listbox" aria-label="Quality">
+                      <button type="button" class="ratio-opt" role="option" aria-selected="true" data-v="720p">720p<small>HD</small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="1080p">1080p<small>Full HD · Business</small></button>
+                    </div>
+                  </div>
+                </div>
               </div>
               <button class="btn gen-btn" type="submit" id="gen-btn">Generate video</button>
             </div>
