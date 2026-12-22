@@ -466,8 +466,9 @@
   /* 5: black box, white text */
   .reel:nth-child(8n+5) .shot-cap{font-family:var(--body);font-weight:700;font-size:15px}
   .reel:nth-child(8n+5) .cap{background:rgba(0,0,0,.82);color:#fff;padding:.2em .5em;border-radius:.3em}
-  /* 6: yellow highlight (the Reelix look) */
-  .reel:nth-child(8n+6) .shot-cap{font-family:var(--display);font-weight:700}
+  /* 6: coral highlight */
+  .reel:nth-child(8n+6) .shot-cap{font-family:var(--display);font-weight:800}
+  .reel:nth-child(8n+6) .cap{background:#FF5A4E;color:#fff;padding:.06em .32em;border-radius:.25em}
   /* 7: typewriter */
   .reel:nth-child(8n+7) .shot-cap{font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-size:15px;line-height:1.35}
   .reel:nth-child(8n+7) .cap{background:rgba(255,255,255,.9);color:#2A1E14;padding:.1em .4em;border-radius:2px}
@@ -479,7 +480,8 @@
   .reel:nth-child(8n+4) .shot-cap{top:auto;bottom:24%}
   .reel:nth-child(8n+5) .shot-cap{top:44%;bottom:auto}
   /* on drawn placeholders, white captions need contrast: keep them readable */
-  .reel:not(.has-video) .shot-cap .cap{background:var(--butter);color:var(--ink);text-shadow:none;padding:.04em .28em;border-radius:.22em}
+  /* drawn placeholders: keep each style, just give white text a dark edge so it reads on pastel */
+  .reel:not(.has-video):nth-child(8n+3) .cap,.reel:not(.has-video):nth-child(8n+4) .cap{color:#15132B;text-shadow:none}
   @media (max-width:600px){
     .reel .shot-cap{font-size:13px}
     .reel:nth-child(8n+3) .shot-cap{font-size:18px}
