@@ -129,19 +129,64 @@ document.addEventListener('click',e=>{ if(!pop.hidden && !pop.contains(e.target)
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !pop.hidden){ closePop(); rbtn.focus(); } });
 
 // Generate
-$('gen-form').addEventListener('submit',e=>{
+function showResult(state){
+  const r=$('gen-result');
+  r.classList.toggle('loading',state==='loading');
+  r.hidden=false;
+}
+function setResult({title,msg,image,actions,waitlist}){
+  $('gen-title').textContent=title; $('gen-msg').textContent=msg||'';
+  $('gen-msg').hidden=!msg;
+  $('gen-preview').hidden=!image;
+  if(image){ $('gen-img').src=image.src; $('gen-img').width=image.w; $('gen-img').height=image.h; }
+  $('gen-actions').hidden=!actions;
+  $('gen-wait').hidden=!waitlist;
+  document.querySelectorAll('#gen-result .form-note, #gen-result .consent').forEach(n=>n.hidden=!waitlist);
+}
+const OPENS_SOON={title: kind==='video'?'Video generation opens soon':'Generation opens soon', msg:"Reelix is in early access. Leave your email and we'll let you know when you can create this.", waitlist:true};
+if($('gen-img')){ $('gen-img').addEventListener('contextmenu',e=>e.preventDefault()); }
+
+$('gen-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const val=(mode==='url'?$('gen-url'):$('gen-text')).value.trim();
-  if(!val){ err.textContent= mode==='url'?'Paste a product page link to generate an image.':(kind==='video'?'Describe the video you want to generate.':'Describe the image you want to generate.'); return; }
+  if(!val){ err.textContent= mode==='url'?(kind==='video'?'Paste a product page link to generate a video.':'Paste a product page link to generate an image.'):(kind==='video'?'Describe the video you want to generate.':'Describe the image you want to generate.'); return; }
   if(mode==='url'&&!isUrl(val)){ err.textContent='Enter a full link, starting with https://'; return; }
   err.textContent='';
-  $('w-mode').value= kind==='video'?'Text to video':(mode==='url'?'URL to image':'Text to image');
+  $('w-mode').value= kind==='video'?(mode==='url'?'URL to video':'Text to video'):(mode==='url'?'URL to image':'Text to image');
   if(kind==='video'){ $('w-video').value=duration+'s, '+res+', '+Math.ceil(duration*PER_SEC[res])+' credits'; }
   $('w-request').value=val;
   $('w-link').value= mode==='text'?extraLink:val;
   $('w-ratio').value=ratio;
-  const r=$('gen-result'); r.hidden=true; void r.offsetWidth; r.hidden=false;
-  $('email0').focus({preventScroll:true});
+
+  // Video isn't live yet: show the waitlist
+  if(kind==='video'){ setResult(OPENS_SOON); showResult(); $('email0').focus({preventScroll:true}); return; }
+
+  // Images: generate for real
+  const btn=$('gen-btn'), label=btn.textContent;
+  btn.disabled=true; btn.textContent='Generating…';
+  setResult({title:'Creating your image…', msg:'This usually takes 10 to 20 seconds.'});
+  showResult('loading');
+  $('gen-result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  try{
+    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'reelix'},
+      body:JSON.stringify({mode, prompt: mode==='url'?'':val, link: mode==='url'?val:extraLink, ratio})});
+    let data={}; try{ data=await r.json(); }catch{}
+    if(r.ok && data.image){
+      setResult({title:"Here's your free preview", msg:'Choose a plan to download it in full quality, without the watermark, and keep creating.', image:{src:data.image,w:data.width,h:data.height}, actions:true, waitlist:true});
+    } else if(r.status===402){
+      setResult({title:"You've used your free image", msg:'Choose a plan to keep creating images and videos.', actions:true, waitlist:true});
+    } else if(r.status===503 || r.status===404 || r.status===405){
+      setResult(OPENS_SOON);
+    } else if(r.status===429){
+      setResult({title:'Free previews are paused for today', msg:data.message, waitlist:true});
+    } else {
+      setResult({title:"Couldn't create the image", msg:data.message||'Something went wrong. Try again in a moment.'});
+    }
+  }catch{
+    setResult(OPENS_SOON);
+  }finally{
+    showResult(); btn.disabled=false; btn.textContent=label;
+  }
 });
 }
 
@@ -248,3 +293,26 @@ document.querySelectorAll('.phone[data-video]').forEach(phone => {
   el.src = src;
   screen.prepend(el);
 });
+
+// ---------- Home: use case tabs ----------
+(function(){
+  const tabs=[...document.querySelectorAll('.uc-tabs [role=tab]')];
+  if(!tabs.length) return;
+  function show(t,focus){
+    tabs.forEach(x=>{ const on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1;
+      const p=document.getElementById(x.getAttribute('aria-controls')); p.hidden=!on;
+      const v=p.querySelector('video'); if(v){ if(on){ v.preload='auto'; v.play().catch(()=>{}); } else v.pause(); } });
+    if(focus) t.focus();
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>show(t));
+    t.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); show(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length],true); }
+    });
+  });
+  // start the first video when the section comes into view
+  const first=document.querySelector('.uc-panel:not([hidden]) video');
+  if(first && 'IntersectionObserver' in window){
+    new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ first.preload='auto'; first.play().catch(()=>{}); o.disconnect(); } }).observe(first);
+  }
+})();

@@ -44,29 +44,29 @@
 </header>
 
 <main id="top">
-  <!-- HERO with generator -->
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1>Turn a product link into ads that sell</h1>
-        <p class="lede">Paste your product page or describe what you sell. Reelix makes product images and phone-style videos for TikTok, Reels and ads.</p>
+        <p class="hero-badge"><span class="dot" aria-hidden="true"></span>Early access for Shopify stores and small businesses</p>
+        <h1>Turn a product link into videos that sell</h1>
+        <p class="lede">Describe your product or paste its link. Reelix makes UGC-style videos and product images for TikTok, Reels and Meta ads, without hiring creators or filming.</p>
       </div>
 
       <div class="gen" id="generator">
         <div class="tabs" role="tablist" aria-label="What do you want to make?">
-          <button class="tab" type="button" role="tab" aria-selected="true" data-mode="text">Text to image</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-mode="url">URL to image</button>
+          <button class="tab" type="button" role="tab" aria-selected="true" data-mode="text">Text to video</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-mode="url">URL to video</button>
         </div>
 
-        <form class="gen-form" id="gen-form" novalidate>
+        <form class="gen-form" id="gen-form" data-kind="video" novalidate>
           <div class="pbox">
             <div class="field" data-for="url" hidden>
               <label for="gen-url" class="vh">Product page link</label>
               <input id="gen-url" type="url" placeholder="Paste your product page link" autocomplete="url">
             </div>
             <div class="field" data-for="text">
-              <label for="gen-text" class="vh">Describe the image</label>
-              <textarea id="gen-text" rows="3" placeholder="Describe the image you want, e.g. our serum on a marble bathroom shelf, soft morning light. Add your product link for better results."></textarea>
+              <label for="gen-text" class="vh">Describe the video</label>
+              <textarea id="gen-text" rows="3" placeholder="Describe the video, e.g. a woman unboxing our serum at her bathroom sink, talking to camera. Add your product link for better results."></textarea>
               <div class="url-inline" id="url-inline" hidden>
                 <input id="gen-text-url" type="url" placeholder="https://yourstore.com/products/..." aria-label="Product link">
                 <button type="button" class="mini" id="url-save">Add</button>
@@ -83,20 +83,45 @@
                 </button>
                 <div class="ratio-pop" id="ratio-pop" hidden>
                   <p class="ratio-title">Aspect ratio</p>
-                  <div class="ratio-grid" role="listbox" aria-label="Aspect ratio"></div>
+                  <div class="ratio-grid" role="listbox" aria-label="Aspect ratio" data-ratios="9:16,16:9,1:1,4:5"></div>
                 </div>
               </div>
 
-              <button class="btn gen-btn" type="submit" id="gen-btn">Generate image</button>
+              <div class="vopts">
+                <div class="ratio-wrap dd" data-dd="duration">
+                  <button type="button" class="pill dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Length"><span class="dd-label">5s</span><span class="caret" aria-hidden="true"></span></button>
+                  <div class="ratio-pop dd-pop" hidden>
+                    <p class="ratio-title">Length</p>
+                    <div class="ratio-grid dd-grid" role="listbox" aria-label="Length">
+                      <button type="button" class="ratio-opt" role="option" aria-selected="true" data-v="5">5s<small data-cost="5"></small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="10">10s<small data-cost="10"></small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="15">15s<small data-cost="15"></small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="30">30s<small data-cost="30"></small></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ratio-wrap dd" data-dd="res">
+                  <button type="button" class="pill dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Quality"><span class="dd-label">720p</span><span class="caret" aria-hidden="true"></span></button>
+                  <div class="ratio-pop dd-pop" hidden>
+                    <p class="ratio-title">Quality</p>
+                    <div class="ratio-grid dd-grid" role="listbox" aria-label="Quality">
+                      <button type="button" class="ratio-opt" role="option" aria-selected="true" data-v="720p">720p<small>HD</small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="1080p">1080p<small>Full HD · Business</small></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn gen-btn" type="submit" id="gen-btn">Generate video</button>
             </div>
           </div>
+          <p class="cost-note">This video uses <strong id="cost-val">13 credits</strong>. 1080p needs the Business plan.</p>
           <p class="gen-error" id="gen-error" role="alert"></p>
         </form>
 
         <!-- shown after Generate, until the AI is connected -->
         <div class="gen-result" id="gen-result" hidden>
           <div class="gen-progress" aria-hidden="true"><span></span></div>
-          <p class="gen-result-title" id="gen-title" role="status">Generation opens soon</p>
+          <p class="gen-result-title" id="gen-title" role="status">Video generation opens soon</p>
           <p class="gen-result-text" id="gen-msg">Reelix is in early access. Leave your email and we'll let you know when you can create this.</p>
           <figure class="gen-preview" id="gen-preview" hidden>
             <img id="gen-img" alt="Your generated image, with a preview watermark" draggable="false">
@@ -110,6 +135,7 @@
             <input type="hidden" name="request" id="w-request">
             <input type="hidden" name="ratio" id="w-ratio">
             <input type="hidden" name="link" id="w-link">
+            <input type="hidden" name="video" id="w-video">
             <label for="email0" style="position:absolute;left:-9999px">Email</label>
             <input id="email0" type="email" name="email" placeholder="you@yourstore.com" required autocomplete="email">
             <button class="btn" type="submit">Join the waitlist</button>
@@ -192,6 +218,179 @@
             </div>
           </div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- USE CASES -->
+  <section class="block uses" id="use-cases">
+    <div class="wrap">
+      <h2>One tool for every product you sell</h2>
+      <p class="intro">Reelix turns a product page or a short description into ready-to-post videos and images. Pick your business and see what you can make.</p>
+      <div class="uc">
+        <div class="uc-tabs" role="tablist" aria-label="Use cases">
+          <button type="button" role="tab" id="uc-tab-beauty" aria-controls="uc-beauty" aria-selected="true" tabindex="0">Beauty &amp; skincare</button>
+          <button type="button" role="tab" id="uc-tab-food" aria-controls="uc-food" aria-selected="false" tabindex="-1">Cafés &amp; bakeries</button>
+          <button type="button" role="tab" id="uc-tab-fashion" aria-controls="uc-fashion" aria-selected="false" tabindex="-1">Fashion &amp; sneakers</button>
+          <button type="button" role="tab" id="uc-tab-fitness" aria-controls="uc-fitness" aria-selected="false" tabindex="-1">Fitness &amp; supplements</button>
+          <button type="button" role="tab" id="uc-tab-salons" aria-controls="uc-salons" aria-selected="false" tabindex="-1">Salons &amp; services</button>
+          <button type="button" role="tab" id="uc-tab-home" aria-controls="uc-home" aria-selected="false" tabindex="-1">Home &amp; pets</button>
+        </div>
+        <div class="uc-panel" role="tabpanel" id="uc-beauty" aria-labelledby="uc-tab-beauty">
+          <div class="uc-media"><video src="videos/reel1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="uc-copy">
+            <h3>Beauty &amp; skincare</h3>
+            <p>Show the texture, the routine and the glow, the way customers actually talk about it.</p>
+            <ul><li>"I tried it for a week" reviews</li><li>Get-ready-with-me routines</li><li>Before and after product shots</li></ul>
+            <a class="uc-link" href="#generator">Try it with your product</a>
+          </div>
+        </div>
+        <div class="uc-panel" role="tabpanel" id="uc-food" aria-labelledby="uc-tab-food" hidden>
+          <div class="uc-media"><video src="videos/reel4.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="uc-copy">
+            <h3>Cafés &amp; bakeries</h3>
+            <p>Fill your feed with fresh-out-of-the-oven moments, new menu items and daily specials.</p>
+            <ul><li>New menu and seasonal drinks</li><li>Behind-the-counter moments</li><li>Offers for this week</li></ul>
+            <a class="uc-link" href="#generator">Try it with your product</a>
+          </div>
+        </div>
+        <div class="uc-panel" role="tabpanel" id="uc-fashion" aria-labelledby="uc-tab-fashion" hidden>
+          <div class="uc-media"><video src="videos/reel3.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="uc-copy">
+            <h3>Fashion &amp; sneakers</h3>
+            <p>Unboxings, try-ons and styling ideas for every product in your store, not just bestsellers.</p>
+            <ul><li>Unboxing and first-look videos</li><li>Outfit and styling ideas</li><li>Launch-day teasers</li></ul>
+            <a class="uc-link" href="#generator">Try it with your product</a>
+          </div>
+        </div>
+        <div class="uc-panel" role="tabpanel" id="uc-fitness" aria-labelledby="uc-tab-fitness" hidden>
+          <div class="uc-media"><video src="videos/reel5.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="uc-copy">
+            <h3>Fitness &amp; supplements</h3>
+            <p>Honest-review style videos and clean product shots that make results feel believable.</p>
+            <ul><li>Review and testimonial-style clips</li><li>Product-in-use demos</li><li>Gym and lifestyle product photos</li></ul>
+            <a class="uc-link" href="#generator">Try it with your product</a>
+          </div>
+        </div>
+        <div class="uc-panel" role="tabpanel" id="uc-salons" aria-labelledby="uc-tab-salons" hidden>
+          <div class="uc-media"><video src="videos/reel8.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="uc-copy">
+            <h3>Salons &amp; services</h3>
+            <p>Show your work and the products you trust, so new clients can picture the result.</p>
+            <ul><li>Results and transformation reels</li><li>Products we use on every client</li><li>Booking promos</li></ul>
+            <a class="uc-link" href="#generator">Try it with your product</a>
+          </div>
+        </div>
+        <div class="uc-panel" role="tabpanel" id="uc-home" aria-labelledby="uc-tab-home" hidden>
+          <div class="uc-media"><img src="images/img7.jpg" alt="" loading="lazy"></div>
+          <div class="uc-copy">
+            <h3>Home &amp; pets</h3>
+            <p>Cosy lifestyle images that put your product in a real home, ready for ads and listings.</p>
+            <ul><li>Lifestyle product photos</li><li>Seasonal and gift campaigns</li><li>Images for every product variant</li></ul>
+            <a class="uc-link" href="#generator">Try it with your product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CREATIVE MATTERS -->
+  <section class="block proof" id="why">
+    <div class="wrap">
+      <h2>Your ads are only as good as your content</h2>
+      <p class="intro">Targeting is mostly automated now. What still decides your results is the creative, and how many fresh, different versions you can test.</p>
+
+      <div class="stats">
+        <div class="stat"><p class="stat-num">47%</p><p class="stat-txt">of the sales lift from advertising comes from the creative itself, more than reach or targeting.</p><p class="stat-src">Nielsen Catalina Solutions, ~500 campaigns</p></div>
+        <div class="stat"><p class="stat-num">32%</p><p class="stat-txt">better cost per acquisition for ad sets with genuinely different creatives, plus 9% more new people reached.</p><p class="stat-src">Meta analysis of 2,703 ad sets</p></div>
+        <div class="stat"><p class="stat-num">$154</p><p class="stat-txt">average paid per UGC creator collaboration. One Pro-plan Reelix video costs about €1.80 in credits.</p><p class="stat-src">Collabstr 2026 report · Reelix Pro pricing</p></div>
+      </div>
+
+      <div class="charts">
+        <figure class="chart-card">
+          <figcaption><strong>What drives sales lift from advertising</strong><span>Share of sales contribution, ~500 campaigns</span></figcaption>
+          <div class="hbars" role="list">
+              <div class="hbar hi" tabindex="0" title="Creative: 47% of sales lift"><span class="hbar-label">Creative</span><span class="hbar-track"><span class="hbar-fill" style="--v:100.0%"></span></span><span class="hbar-val">47%</span></div>
+              <div class="hbar" tabindex="0" title="Reach: 22% of sales lift"><span class="hbar-label">Reach</span><span class="hbar-track"><span class="hbar-fill" style="--v:46.8%"></span></span><span class="hbar-val">22%</span></div>
+              <div class="hbar" tabindex="0" title="Brand: 15% of sales lift"><span class="hbar-label">Brand</span><span class="hbar-track"><span class="hbar-fill" style="--v:31.9%"></span></span><span class="hbar-val">15%</span></div>
+              <div class="hbar" tabindex="0" title="Targeting: 9% of sales lift"><span class="hbar-label">Targeting</span><span class="hbar-track"><span class="hbar-fill" style="--v:19.1%"></span></span><span class="hbar-val">9%</span></div>
+              <div class="hbar" tabindex="0" title="Recency: 5% of sales lift"><span class="hbar-label">Recency</span><span class="hbar-track"><span class="hbar-fill" style="--v:10.6%"></span></span><span class="hbar-val">5%</span></div>
+              <div class="hbar" tabindex="0" title="Context: 2% of sales lift"><span class="hbar-label">Context</span><span class="hbar-track"><span class="hbar-fill" style="--v:4.3%"></span></span><span class="hbar-val">2%</span></div>
+          </div>
+          <p class="chart-src">Source: <a href="https://www.marketingcharts.com/television-80662" rel="noopener" target="_blank">Nielsen &amp; Nielsen Catalina Solutions, 2017</a></p>
+        </figure>
+
+        <figure class="chart-card">
+          <figcaption><strong>Different creatives win more customers for less</strong><span>Creatively diverse ad sets vs near-identical ones (identical = 100)</span></figcaption>
+          <div class="pairs">
+            <div class="pair" tabindex="0" title="Cost per acquisition: identical 100, diverse 68 (32% better)">
+              <p class="pair-name">Cost per acquisition <em>lower is better</em></p>
+              <div class="pbar ctrl"><span style="--v:100%"></span><b>100</b><i>Similar ads</i></div>
+              <div class="pbar"><span style="--v:68%"></span><b>68</b><i>Diverse ads</i></div>
+            </div>
+            <div class="pair" tabindex="0" title="Incremental reach: identical 100, diverse 109 (9% more)">
+              <p class="pair-name">New people reached <em>higher is better</em></p>
+              <div class="pbar ctrl"><span style="--v:91.7%"></span><b>100</b><i>Similar ads</i></div>
+              <div class="pbar"><span style="--v:100%"></span><b>109</b><i>Diverse ads</i></div>
+            </div>
+          </div>
+          <p class="chart-src">Source: <a href="https://newengen.com/insights/meta-ads-strategy/" rel="noopener" target="_blank">Meta internal analysis of 2,703 ad sets, via New Engen</a></p>
+        </figure>
+
+        <figure class="chart-card wide">
+          <figcaption><strong>A real test: adding UGC-style videos to a brand's ads</strong><span>OLLY body care on Meta, 14 days, same budget and targeting. Change vs ads without the new content.</span></figcaption>
+          <div class="dbars">
+              <div class="dbar" tabindex="0" title="Cost per link click: -8.3% vs control (lower is better)"><span class="dbar-label">Cost per link click</span><span class="dbar-track"><span class="dbar-fill neg" style="--v:29.6%"></span></span><span class="dbar-val">-8.3%</span></div>
+              <div class="dbar" tabindex="0" title="Cost per 1,000 views (CPM): -12.4% vs control (lower is better)"><span class="dbar-label">Cost per 1,000 views (CPM)</span><span class="dbar-track"><span class="dbar-fill neg" style="--v:44.3%"></span></span><span class="dbar-val">-12.4%</span></div>
+              <div class="dbar" tabindex="0" title="Conversions: +9.7% vs control (higher is better)"><span class="dbar-label">Conversions</span><span class="dbar-track"><span class="dbar-fill pos" style="--v:34.6%"></span></span><span class="dbar-val">+9.7%</span></div>
+              <div class="dbar" tabindex="0" title="Impressions: +13.8% vs control (higher is better)"><span class="dbar-label">Impressions</span><span class="dbar-track"><span class="dbar-fill pos" style="--v:49.3%"></span></span><span class="dbar-val">+13.8%</span></div>
+              <div class="dbar" tabindex="0" title="Link clicks: +8.5% vs control (higher is better)"><span class="dbar-label">Link clicks</span><span class="dbar-track"><span class="dbar-fill pos" style="--v:30.4%"></span></span><span class="dbar-val">+8.5%</span></div>
+          </div>
+          <p class="chart-src">Source: <a href="https://tinuiti.com/work/meta-case-study-olly/" rel="noopener" target="_blank">Tinuiti case study, February–March 2026</a>. Blue bars are improvements.</p>
+        </figure>
+      </div>
+      <p class="proof-note">These figures come from independent industry research and a published third-party case study, not from Reelix customers.</p>
+    </div>
+  </section>
+
+  <!-- REELIX VS CREATORS -->
+  <section class="block compare-sec">
+    <div class="wrap">
+      <h2>More content, without the creator invoices</h2>
+      <div class="compare">
+        <div class="cmp old">
+          <h3>Hiring UGC creators</h3>
+          <ul>
+            <li><span>Cost per video</span><strong>~$150–200</strong></li>
+            <li><span>First video</span><strong>Days to weeks</strong></li>
+            <li><span>Shipping product samples</span><strong>Yes</strong></li>
+            <li><span>New version to test</span><strong>Another invoice</strong></li>
+          </ul>
+        </div>
+        <div class="cmp new">
+          <h3>Reelix</h3>
+          <ul>
+            <li><span>Cost per video</span><strong>~€1.80 in credits</strong></li>
+            <li><span>First video</span><strong>Minutes</strong></li>
+            <li><span>Shipping product samples</span><strong>No, just a link</strong></li>
+            <li><span>New version to test</span><strong>One more click</strong></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine center">Creator cost: average 2026 UGC rates reported by <a href="https://vidico.com/news/ugc-pricing/" rel="noopener" target="_blank">Collabstr</a>. Reelix cost: a 5-second 720p video (13 credits) on the Pro plan.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (short) -->
+  <section class="block how-short">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Paste your link</h3><p>Or describe your product or business in a sentence.</p></li>
+        <li><h3>Pick a style</h3><p>Review, unboxing, how-to or a clean product shot, in any format.</p></li>
+        <li><h3>Post and test</h3><p>Download vertical videos and images, ready for TikTok, Reels and Meta.</p></li>
+      </ol>
+      <p class="center"><a class="btn dark" href="features.html">See all features</a></p>
     </div>
   </section>
 
