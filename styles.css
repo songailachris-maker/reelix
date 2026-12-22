@@ -419,3 +419,70 @@
     .nav-actions{margin-left:auto}
   }
   .has-video .shot-cap{top:auto;bottom:16%}
+
+  /* ---------- Generator results ---------- */
+  .gen-result.loading .gen-progress span{width:40%;animation:indet 1.1s ease-in-out infinite}
+  @keyframes indet{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+  @media (prefers-reduced-motion:reduce){.gen-result.loading .gen-progress span{animation:none;width:100%;opacity:.5}}
+  .gen-result:not(.loading) .gen-progress{display:none}
+  .gen-preview{margin:16px 0 0;border-radius:16px;overflow:hidden;background:#fff;display:flex;justify-content:center}
+  .gen-preview img{display:block;max-width:100%;height:auto;max-height:520px;width:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .gen-actions{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .gen-actions .btn{background:var(--blue);color:var(--white);text-decoration:none}
+  .gen-actions .btn:hover{background:var(--blue-deep)}
+  .gen-actions-note{font-size:14px;color:#45425E;max-width:36ch}
+  .gen-btn[disabled]{opacity:.7;cursor:wait}
+  .gen-wait input[type=email]{min-width:0;width:100%}
+  @media (max-width:480px){.gen-wait{flex-direction:column}.gen-wait input[type=email]{flex:none}}
+
+  /* ---------- Legal pages + consent ---------- */
+  .consent{font-size:13px;margin-top:8px;opacity:.8}
+  .consent a{color:inherit;font-weight:600}
+  .final .consent{color:rgba(255,255,255,.8)}
+  .legal .wrap{max-width:760px}
+  .legal h1{font-family:var(--display);font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-0.02em;line-height:1.05}
+  .legal-date{margin-top:10px;color:#6B6885;font-size:15px}
+  .legal h2{font-size:26px;font-weight:800;margin:40px 0 12px}
+  .legal p,.legal li{color:#2E2B47;max-width:68ch}
+  .legal p+p{margin-top:12px}
+  .legal ul{margin:12px 0 0 22px;display:grid;gap:8px}
+  .legal a{color:var(--blue);font-weight:600}
+  .legal code{font-size:.9em;background:var(--lilac);padding:1px 6px;border-radius:6px}
+
+  /* ---------- A different caption style on each reel (repeats every 8, clones included) ---------- */
+  .reel .shot-cap{font-size:16px;line-height:1.3}
+  /* 1: TikTok classic – white text, black outline */
+  .reel:nth-child(8n+1) .shot-cap{font-family:var(--body);font-weight:800}
+  .reel:nth-child(8n+1) .cap{background:none;color:#fff;padding:0;-webkit-text-stroke:0;text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 2px 0 #000}
+  /* 2: white bubble, black text (Instagram) */
+  .reel:nth-child(8n+2) .shot-cap{font-family:var(--body);font-weight:700;font-size:15px}
+  .reel:nth-child(8n+2) .cap{background:#fff;color:#111;padding:.18em .5em;border-radius:.45em}
+  /* 3: tall condensed caps with shadow */
+  .reel:nth-child(8n+3) .shot-cap{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
+  .reel:nth-child(8n+3) .cap{background:none;color:#fff;padding:0;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+  /* 4: handwritten */
+  .reel:nth-child(8n+4) .shot-cap{font-family:"Caveat",cursive;font-weight:700;font-size:26px;line-height:1.05}
+  .reel:nth-child(8n+4) .cap{background:none;color:#fff;padding:0;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+  /* 5: black box, white text */
+  .reel:nth-child(8n+5) .shot-cap{font-family:var(--body);font-weight:700;font-size:15px}
+  .reel:nth-child(8n+5) .cap{background:rgba(0,0,0,.82);color:#fff;padding:.2em .5em;border-radius:.3em}
+  /* 6: yellow highlight (the Reelix look) */
+  .reel:nth-child(8n+6) .shot-cap{font-family:var(--display);font-weight:700}
+  /* 7: typewriter */
+  .reel:nth-child(8n+7) .shot-cap{font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-size:15px;line-height:1.35}
+  .reel:nth-child(8n+7) .cap{background:rgba(255,255,255,.9);color:#2A1E14;padding:.1em .4em;border-radius:2px}
+  /* 8: neon script */
+  .reel:nth-child(8n+8) .shot-cap{font-family:"Pacifico",cursive;font-weight:400;font-size:19px;line-height:1.5}
+  .reel:nth-child(8n+8) .cap{background:none;color:#fff;padding:0;text-shadow:0 0 6px #FF4FB3,0 0 14px #FF4FB3,0 2px 3px rgba(0,0,0,.5)}
+  /* captions sit in different places, like real posts */
+  .reel:nth-child(8n+3) .shot-cap,.reel:nth-child(8n+7) .shot-cap{top:14%;bottom:auto}
+  .reel:nth-child(8n+4) .shot-cap{top:auto;bottom:24%}
+  .reel:nth-child(8n+5) .shot-cap{top:44%;bottom:auto}
+  /* on drawn placeholders, white captions need contrast: keep them readable */
+  .reel:not(.has-video) .shot-cap .cap{background:var(--butter);color:var(--ink);text-shadow:none;padding:.04em .28em;border-radius:.22em}
+  @media (max-width:600px){
+    .reel .shot-cap{font-size:13px}
+    .reel:nth-child(8n+3) .shot-cap{font-size:18px}
+    .reel:nth-child(8n+4) .shot-cap{font-size:21px}
+    .reel:nth-child(8n+8) .shot-cap{font-size:15px}
+  }
