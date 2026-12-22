@@ -695,3 +695,32 @@
   .plan.featured{background:linear-gradient(160deg,#4B33E0,#7A5CF0)}
   .plan.featured .plan-btn{background:var(--white);color:var(--ink)}
   .cmp.new{background:linear-gradient(160deg,#4B33E0,#7A5CF0)}
+
+  /* ---------- Home: mind map ---------- */
+  .mindmap-sec{background:var(--white)}
+  .mm{position:relative;margin-top:48px;aspect-ratio:1000/560;width:100%}
+  .mm svg{position:absolute;inset:0;width:100%;height:100%}
+  .mm line{stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.55}
+  .mm line.main{stroke-width:2;opacity:.8}
+  .l-b1{stroke:#7E6BF7}.l-b2{stroke:#D86BC4}.l-b3{stroke:#F09A6A}.l-b4{stroke:#3FB58F}
+  .mm-leaf,.mm-branch,.mm-core{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+  .mm-leaf{background:var(--white);border:1.5px solid #E2E0EE;border-radius:999px;padding:8px 18px;font-weight:600;font-size:15px;color:var(--ink)}
+  .mm-branch{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:10px 22px;font-family:var(--display);font-weight:800;font-size:20px;border:2px solid}
+  .mm-branch i{width:9px;height:9px;border-radius:50%}
+  .mm-branch.b1{background:#EEEBFF;border-color:#7E6BF7}.mm-branch.b1 i{background:#7E6BF7}
+  .mm-branch.b2{background:#FBEAF6;border-color:#D86BC4}.mm-branch.b2 i{background:#D86BC4}
+  .mm-branch.b3{background:#FEF0E7;border-color:#F09A6A}.mm-branch.b3 i{background:#F09A6A}
+  .mm-branch.b4{background:#E6F6F0;border-color:#3FB58F}.mm-branch.b4 i{background:#3FB58F}
+  .mm-core{display:inline-flex;align-items:center;gap:12px;padding:16px 34px;border-radius:999px;color:#fff;font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-0.03em;
+    background:linear-gradient(100deg,#F4A88E 0%,#E26FB7 45%,#5B3DF5 100%);box-shadow:0 18px 40px rgba(91,61,245,.35)}
+  .mm-core i{width:20px;height:32px;border:4px solid #fff;border-radius:7px;position:relative}
+  .mm-core i::after{content:"";position:absolute;left:3px;right:3px;bottom:4px;height:6px;background:var(--white);border-radius:2px;opacity:.85}
+  .mm-mobile{display:none}
+  @media (max-width:980px){.mm-leaf{font-size:13px;padding:6px 12px}.mm-branch{font-size:16px;padding:8px 16px}.mm-core{font-size:28px;padding:12px 24px}}
+  @media (max-width:760px){
+    .mm{display:none}
+    .mm-mobile{display:grid;gap:22px;margin-top:32px}
+    .mm-m-group .mm-branch{position:static;transform:none}
+    .mm-m-leaves{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .mm-m-leaves .mm-leaf{position:static;transform:none}
+  }
