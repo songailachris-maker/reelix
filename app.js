@@ -327,19 +327,20 @@ const SOCIAL_PROOF = {
   rating: null,        // e.g. 4.6
   reviews: null,       // e.g. 312
   reviewsUrl: null,    // e.g. "https://www.trustpilot.com/review/getreelix.ai"
-  results: null        // real charts: same shape as SAMPLE_RESULTS below
+  results: null,       // real charts: same shape as SAMPLE.results below
+  showIllustration: true // until real results exist, show the sample charts publicly, labelled as an illustration
 };
 const SAMPLE = {
   rating: 4.5, reviews: 5394, reviewsUrl: null,
   results: [
     { title:'Purchases from ads', unit:'', kind:'bars', stats:[['892','purchases'],['€38.40','per purchase']],
       labels:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],
-      values:[38,41,44,52,58,66,71,79,84,93,101,112], marker:3, markerLabel:'Started using Reelix' },
+      values:[38,41,44,52,58,66,71,79,84,93,101,112], marker:3, markerLabel:'More creative' },
     { title:'Cost per purchase', unit:'€', kind:'line', stats:[['−34%','in 12 weeks']], better:'lower',
       labels:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],
-      values:[58,57,59,52,49,47,45,44,42,40,39,38.4], marker:3, markerLabel:'Started using Reelix' },
+      values:[58,57,59,52,49,47,45,44,42,40,39,38.4], marker:3, markerLabel:'More creative' },
     { title:'New ads launched per month', unit:'', kind:'bars', stats:[['6×','more creative tested']],
-      labels:['Jul','Aug','Sep','Oct','Nov','Dec'], values:[4,5,4,18,26,31], marker:3, markerLabel:'Reelix' }
+      labels:['Jul','Aug','Sep','Oct','Nov','Dec'], values:[4,5,4,18,26,31], marker:3, markerLabel:'More creative' }
   ]
 };
 (function(){
@@ -348,8 +349,9 @@ const SAMPLE = {
     rating: SOCIAL_PROOF.rating ?? (design ? SAMPLE.rating : null),
     reviews: SOCIAL_PROOF.reviews ?? (design ? SAMPLE.reviews : null),
     reviewsUrl: SOCIAL_PROOF.reviewsUrl,
-    results: SOCIAL_PROOF.results ?? (design ? SAMPLE.results : null)
+    results: SOCIAL_PROOF.results ?? ((design || SOCIAL_PROOF.showIllustration) ? SAMPLE.results : null)
   };
+  const illustrative = SOCIAL_PROOF.results == null && !design && SOCIAL_PROOF.showIllustration;
   const usingSample = k => SOCIAL_PROOF[k] == null && design;
 
   // Review bar
@@ -362,12 +364,19 @@ const SAMPLE = {
     if(data.reviewsUrl){ const a=document.getElementById('rv-link'); a.href=data.reviewsUrl; a.target='_blank'; a.rel='noopener'; }
     document.getElementById('rv-sample').hidden=!usingSample('rating');
     rv.hidden=false;
+  } else if(rv){
+    // No real reviews yet: keep the bar in place with an honest message
+    rv.querySelector('.rv-stars').hidden=true;
+    document.getElementById('rv-link').hidden=true;
+    document.getElementById('rv-empty').hidden=false;
+    rv.hidden=false;
   }
 
   // Results charts
   const sec=document.getElementById('results'), grid=document.getElementById('res-grid');
   if(!sec || !data.results) return;
   document.getElementById('results-sample').hidden=!usingSample('results');
+  document.getElementById('res-note').hidden=!illustrative;
   const W=520,H=200,P={l:8,r:8,t:16,b:26};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   data.results.forEach(c=>{
