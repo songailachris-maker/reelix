@@ -316,3 +316,90 @@ document.querySelectorAll('.phone[data-video]').forEach(phone => {
     new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ first.preload='auto'; first.play().catch(()=>{}); o.disconnect(); } }).observe(first);
   }
 })();
+
+// ---------- Social proof + results ----------
+/*
+  REAL DATA GOES HERE. While a value is null, that part stays hidden on the live site.
+  To review the design with sample numbers, open the site with ?design=1 at the end,
+  e.g. https://getreelix.xyz/?design=1  (sample data is clearly labelled there).
+*/
+const SOCIAL_PROOF = {
+  rating: null,        // e.g. 4.6
+  reviews: null,       // e.g. 312
+  reviewsUrl: null,    // e.g. "https://www.trustpilot.com/review/getreelix.ai"
+  results: null        // real charts: same shape as SAMPLE_RESULTS below
+};
+const SAMPLE = {
+  rating: 4.5, reviews: 5394, reviewsUrl: null,
+  results: [
+    { title:'Purchases from ads', unit:'', kind:'bars', stats:[['892','purchases'],['€38.40','per purchase']],
+      labels:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],
+      values:[38,41,44,52,58,66,71,79,84,93,101,112], marker:3, markerLabel:'Started using Reelix' },
+    { title:'Cost per purchase', unit:'€', kind:'line', stats:[['−34%','in 12 weeks']], better:'lower',
+      labels:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],
+      values:[58,57,59,52,49,47,45,44,42,40,39,38.4], marker:3, markerLabel:'Started using Reelix' },
+    { title:'New ads launched per month', unit:'', kind:'bars', stats:[['6×','more creative tested']],
+      labels:['Jul','Aug','Sep','Oct','Nov','Dec'], values:[4,5,4,18,26,31], marker:3, markerLabel:'Reelix' }
+  ]
+};
+(function(){
+  const design = /[?&]design=1\b/.test(location.search);
+  const data = {
+    rating: SOCIAL_PROOF.rating ?? (design ? SAMPLE.rating : null),
+    reviews: SOCIAL_PROOF.reviews ?? (design ? SAMPLE.reviews : null),
+    reviewsUrl: SOCIAL_PROOF.reviewsUrl,
+    results: SOCIAL_PROOF.results ?? (design ? SAMPLE.results : null)
+  };
+  const usingSample = k => SOCIAL_PROOF[k] == null && design;
+
+  // Review bar
+  const rv=document.getElementById('reviews');
+  if(rv && data.rating && data.reviews){
+    document.getElementById('rv-score').textContent=data.rating.toFixed(1)+'/5';
+    document.getElementById('rv-count').textContent=data.reviews.toLocaleString('en-US');
+    rv.querySelector('.rv-fill').style.width=(data.rating/5*100)+'%';
+    rv.setAttribute('aria-label',`Rated ${data.rating} out of 5 from ${data.reviews} reviews`);
+    if(data.reviewsUrl){ const a=document.getElementById('rv-link'); a.href=data.reviewsUrl; a.target='_blank'; a.rel='noopener'; }
+    document.getElementById('rv-sample').hidden=!usingSample('rating');
+    rv.hidden=false;
+  }
+
+  // Results charts
+  const sec=document.getElementById('results'), grid=document.getElementById('res-grid');
+  if(!sec || !data.results) return;
+  document.getElementById('results-sample').hidden=!usingSample('results');
+  const W=520,H=200,P={l:8,r:8,t:16,b:26};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  data.results.forEach(c=>{
+    const max=Math.max(...c.values)*1.12, n=c.values.length, iw=W-P.l-P.r, ih=H-P.t-P.b;
+    const x=i=>P.l+(c.kind==='bars'? (i+0.5)*iw/n : i*iw/(n-1)), y=v=>P.t+ih-(v/max)*ih;
+    let marks='';
+    const mx = c.marker!=null ? (c.kind==='bars'? P.l+c.marker*iw/n : x(c.marker)) : null;
+    const grid3=[0.25,0.5,0.75,1].map(f=>`<line x1="${P.l}" x2="${W-P.r}" y1="${P.t+ih-f*ih}" y2="${P.t+ih-f*ih}" class="gl"/>`).join('');
+    if(c.kind==='bars'){
+      const bw=Math.min(28,iw/n-6);
+      c.values.forEach((v,i)=>{ const h=(v/max)*ih, after=c.marker==null||i>=c.marker;
+        marks+=`<g class="pt" tabindex="0" data-tip="${esc(c.labels[i])}: ${c.unit}${v}"><rect class="hit" x="${x(i)-iw/n/2}" y="${P.t}" width="${iw/n}" height="${ih}"/><path class="bar${after?'':' pre'}" d="M${x(i)-bw/2},${P.t+ih} v${-(h-4)} q0,-4 4,-4 h${bw-8} q4,0 4,4 v${h-4}z"/></g>`; });
+    } else {
+      const pts=c.values.map((v,i)=>[x(i),y(v)]);
+      const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+      marks+=`<path class="area" d="${line} L${pts[n-1][0]},${P.t+ih} L${pts[0][0]},${P.t+ih}z"/><path class="ln" d="${line}"/>`;
+      pts.forEach((p,i)=>{ marks+=`<g class="pt" tabindex="0" data-tip="${esc(c.labels[i])}: ${c.unit}${c.values[i]}"><rect class="hit" x="${p[0]-iw/n/2}" y="${P.t}" width="${iw/n}" height="${ih}"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4.5"/></g>`; });
+    }
+    const labels=c.labels.map((l,i)=> (n<=6||i%2===0)?`<text x="${x(i)}" y="${H-6}" class="ax">${esc(l)}</text>`:'').join('');
+    const marker = mx!=null ? `<line x1="${mx}" x2="${mx}" y1="${P.t-6}" y2="${P.t+ih}" class="mk"/><text x="${mx+6}" y="${P.t+4}" class="mkt">${esc(c.markerLabel||'')}</text>` : '';
+    const card=document.createElement('figure'); card.className='res-card';
+    card.innerHTML=`<figcaption><span class="res-title">${esc(c.title)}</span>${usingSample('results')?'<span class="sample-tag">Sample data</span>':''}</figcaption>
+      <div class="res-stats">${c.stats.map(s=>`<p><strong>${esc(s[0])}</strong><span>${esc(s[1])}</span></p>`).join('')}</div>
+      <div class="res-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}: ${c.labels.map((l,i)=>l+' '+c.unit+c.values[i]).join(', ')}">${grid3}${marker}${marks}${labels}</svg><div class="tip" hidden></div></div>`;
+    grid.appendChild(card);
+    const tip=card.querySelector('.tip'), box=card.querySelector('.res-chart');
+    card.querySelectorAll('.pt').forEach(g=>{
+      const show=()=>{ const r=g.getBoundingClientRect(), b=box.getBoundingClientRect(); tip.textContent=g.dataset.tip; tip.hidden=false;
+        tip.style.left=Math.min(Math.max(r.left-b.left+r.width/2,40),b.width-40)+'px'; g.classList.add('on'); };
+      const hide=()=>{ tip.hidden=true; g.classList.remove('on'); };
+      g.addEventListener('mouseenter',show); g.addEventListener('focus',show); g.addEventListener('mouseleave',hide); g.addEventListener('blur',hide);
+    });
+  });
+  sec.hidden=false;
+})();
