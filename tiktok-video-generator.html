@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Video Generator – Reelix</title>
+<meta name="description" content="Generate TikTok-style UGC videos for your products with AI. Vertical 9:16 videos from 5 to 30 seconds, ready for TikTok ads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2B3DFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reelix">
+<meta property="og:title" content="TikTok Video Generator – Reelix">
+<meta property="og:description" content="Generate TikTok-style UGC videos for your products with AI. Vertical 9:16 videos from 5 to 30 seconds, ready for TikTok ads.">
+<meta property="og:image" content="https://getreelix.xyz/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Reelix home"><i aria-hidden="true"></i>reelix</a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="text-to-image.html">Text to image</a>
+      <a href="text-to-video.html">Text to video</a>
+      <div class="ucm is-current">
+        <button type="button" class="ucm-btn" aria-expanded="false" aria-controls="ucm-panel">Use cases<span class="caret" aria-hidden="true"></span></button>
+        <div class="ucm-panel" id="ucm-panel" hidden>
+          <a class="ucm-item" href="facebook-ads-maker.html"><span class="ucm-ico fb"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>Facebook Ads Maker</a>
+          <a class="ucm-item" href="instagram-ads-maker.html"><span class="ucm-ico ig"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6" fill="currentColor"/></svg></span>Instagram Ads Maker</a>
+          <a class="ucm-item" href="tiktok-video-generator.html" aria-current="page"><span class="ucm-ico tt"><svg viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46"/><path d="M14 4c.6 2.4 2.2 3.9 5 4.2"/></svg></span>TikTok Video Generator</a>
+          <a class="ucm-item" href="youtube-ad-generator.html"><span class="ucm-ico yt"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg></span>YouTube Ad Generator</a>
+          <a class="ucm-item" href="influencer-generator.html"><span class="ucm-ico inf"><svg viewBox="0 0 24 24"><circle cx="11" cy="8.5" r="3.5"/><path d="M4.5 19.5c.8-3.6 3.4-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path d="M18 13.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z" fill="currentColor" stroke="none"/></svg></span>Influencer Generator</a>
+        </div>
+      </div>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">FAQ</a>
+      <a href="#join" class="menu-login">Log in</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="login" id="login-btn">Log in</button>
+      <a class="link start" href="index.html#generator">Get started</a>
+      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <p class="nav-note" id="nav-note" role="status" hidden>Accounts open with early access. <a href="#join">Join the waitlist</a> to get yours first.</p>
+</header>
+
+<main id="top">
+
+  <section class="uch">
+    <div class="wrap uch-grid">
+      <div class="uch-copy">
+        <p class="uch-kicker"><span class="ucm-ico tt"><svg viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46"/><path d="M14 4c.6 2.4 2.2 3.9 5 4.2"/></svg></span>TikTok Video Generator</p>
+        <h1>TikTok Videos That Feel Native, Not Like Ads</h1>
+        <p class="lede">Reelix makes vertical UGC-style videos with real-looking people, hooks and captions, so your ads blend into the For You feed.</p>
+        <div class="uch-ctas"><a class="btn" href="text-to-video.html">Make a TikTok video</a><a class="btn ghost" href="pricing.html">See pricing</a></div>
+        <ul class="uch-formats"><li><strong>9:16</strong><span>For You feed</span></li><li><strong>5–30s</strong><span>Video length</span></li><li><strong>720p / 1080p</strong><span>Quality</span></li></ul>
+      </div>
+      <div class="uch-media" aria-hidden="true">
+        <div class="uch-card c1"><video class="" src="videos/reel3.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+        <div class="uch-card c2"><video class="" src="videos/reel5.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+        <div class="uch-card c3"><video class="" src="videos/reel8.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block uc-how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="uc-steps">
+        <li><span>01</span><h3>Add your product</h3><p>Paste your product page link, or describe what you sell in a sentence.</p></li>
+        <li><span>02</span><h3>Reelix makes your ads</h3><p>Pick a style and format. Reelix writes the scene and generates the video or image.</p></li>
+        <li><span>03</span><h3>Try new versions</h3><p>Change the hook, scene or format and generate again until it feels right.</p></li>
+        <li><span>04</span><h3>Download and launch</h3><p>Upload your ads to your ad account and start testing.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block uc-gallery">
+    <div class="wrap">
+      <h2>Made with Reelix</h2>
+      <div class="ucg"><div class="ucg-item"><video class="" src="videos/reel3.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="ucg-item"><video class="" src="videos/reel5.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="ucg-item"><video class="" src="videos/reel8.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="ucg-item"><video class="" src="videos/reel7.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="ucg-item"><img class="" src="images/img1.jpg" alt="" loading="lazy"></div><div class="ucg-item"><img class="" src="images/img3.jpg" alt="" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <section class="block uc-make">
+    <div class="wrap">
+      <h2>What you can create</h2>
+      <div class="ucmk"><div class="ucmk-item"><h3>Unboxings</h3><p>The first-look moment your customers love to watch.</p></div><div class="ucmk-item"><h3>Honest reviews</h3><p>Talking-to-camera clips that build trust.</p></div><div class="ucmk-item"><h3>&quot;POV&quot; and trend formats</h3><p>Native TikTok storytelling for your product.</p></div><div class="ucmk-item"><h3>How-to demos</h3><p>Show your product in use, step by step.</p></div></div>
+    </div>
+  </section>
+
+  <section class="block uc-why">
+    <div class="wrap">
+      <h2>Why brands choose Reelix</h2>
+      <div class="ucw"><div class="ucw-item"><h3>Minutes, not weeks</h3><p>Go from product link to finished ad while a creator is still reading your brief.</p></div><div class="ucw-item"><h3>Up to 98% cheaper</h3><p>A Reelix video costs about €1.80 in credits, compared with $150+ for a creator video.</p></div><div class="ucw-item"><h3>Unlimited ideas</h3><p>New hooks, scenes and angles whenever an ad gets tired.</p></div><div class="ucw-item"><h3>Made for the platform</h3><p>The right sizes and lengths for each placement, every time.</p></div><div class="ucw-item"><h3>Always on-brand</h3><p>Your real product, colours and style in every video and image.</p></div><div class="ucw-item"><h3>No shoots, no shipping</h3><p>No cameras, studios or product samples to send out.</p></div></div>
+      <p class="fine">Creator cost: average 2026 UGC rates reported by Collabstr. Reelix cost: a 5-second 720p video (13 credits) on the Pro plan.</p>
+    </div>
+  </section>
+
+  <section class="block uc-compare">
+    <div class="wrap">
+      <h2>One tool instead of three</h2>
+      <div class="uct-wrap"><table class="uct">
+        <thead><tr><th></th><th class="me">Reelix</th><th>Hiring creators</th><th>Design tools</th></tr></thead>
+        <tbody>
+          <tr><th>Videos with real-looking people</th><td class="me">Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th>Ready in minutes</th><td class="me">Yes</td><td>No</td><td>Partly</td></tr>
+          <tr><th>Cost per video</th><td class="me">~€1.80</td><td>~$150–200</td><td>Your time</td></tr>
+          <tr><th>New versions to test</th><td class="me">Unlimited</td><td>Per invoice</td><td>Manual</td></tr>
+          <tr><th>No design or editing skills</th><td class="me">Yes</td><td>Yes</td><td>No</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="block uc-faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq"><details><summary>How long can TikTok videos be?</summary><p>Reelix makes videos from 5 to 30 seconds, the range that works best for TikTok ads.</p></details><details><summary>Do the videos have sound?</summary><p>Videos are generated for 9:16 and can include sound. Add trending audio in TikTok when you post.</p></details><details><summary>Can I make several versions to test?</summary><p>Yes. Change the hook, scene or format and generate again, so you can test what works.</p></details><details><summary>Can I run these as Spark Ads?</summary><p>You can post them from your brand account and boost them. Spark Ads from creators&#x27; accounts need a real creator.</p></details><details><summary>Do AI videos need a label on TikTok?</summary><p>Yes. TikTok asks you to label realistic AI-generated content. Turn on the AI-generated label when you post.</p></details></div>
+    </div>
+  </section>
+
+  <section class="block uc-related">
+    <div class="wrap">
+      <h2>More use cases</h2>
+      <div class="ucr"><a class="ucr-item" href="facebook-ads-maker.html"><span class="ucm-ico fb"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>Facebook Ads Maker</a><a class="ucr-item" href="instagram-ads-maker.html"><span class="ucm-ico ig"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6" fill="currentColor"/></svg></span>Instagram Ads Maker</a><a class="ucr-item" href="youtube-ad-generator.html"><span class="ucm-ico yt"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg></span>YouTube Ad Generator</a><a class="ucr-item" href="influencer-generator.html"><span class="ucm-ico inf"><svg viewBox="0 0 24 24"><circle cx="11" cy="8.5" r="3.5"/><path d="M4.5 19.5c.8-3.6 3.4-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path d="M18 13.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z" fill="currentColor" stroke="none"/></svg></span>Influencer Generator</a></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="block final" id="join">
+    <div class="wrap">
+      <h2><span class="cap">Get your first videos free</span></h2>
+      <p class="intro">Join the waitlist and we'll invite you as soon as early access opens.</p>
+      <form class="form" data-waitlist>
+        <label for="email2" style="position:absolute;left:-9999px">Email</label>
+        <input id="email2" type="email" name="email" placeholder="you@yourstore.com" required autocomplete="email">
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p class="form-note" aria-live="polite"></p>
+      <p class="consent">By joining, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Reelix</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="text-to-image.html">Text to image</a>
+      <a href="text-to-video.html">Text to video</a>
+      <a href="features.html">Features</a>
+      <a href="facebook-ads-maker.html">Facebook Ads Maker</a>
+      <a href="instagram-ads-maker.html">Instagram Ads Maker</a>
+      <a href="tiktok-video-generator.html">TikTok Video Generator</a>
+      <a href="youtube-ad-generator.html">YouTube Ad Generator</a>
+      <a href="influencer-generator.html">Influencer Generator</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:hello@getreelix.xyz">hello@getreelix.xyz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

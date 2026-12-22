@@ -412,3 +412,17 @@ const SAMPLE = {
   });
   sec.hidden=false;
 })();
+
+// ---------- Use cases dropdown ----------
+document.querySelectorAll('.ucm').forEach(ucm=>{
+  const btn=ucm.querySelector('.ucm-btn'), panel=ucm.querySelector('.ucm-panel');
+  const desktop=()=>window.matchMedia('(min-width:1121px)').matches;
+  let t;
+  const open=()=>{ clearTimeout(t); panel.hidden=false; ucm.classList.add('open'); btn.setAttribute('aria-expanded','true'); };
+  const close=()=>{ panel.hidden=true; ucm.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+  btn.addEventListener('click',e=>{ e.stopPropagation(); panel.hidden?open():close(); });
+  ucm.addEventListener('mouseenter',()=>{ if(desktop()) open(); });
+  ucm.addEventListener('mouseleave',()=>{ if(desktop()) t=setTimeout(close,150); });
+  document.addEventListener('click',e=>{ if(!ucm.contains(e.target)) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !panel.hidden){ close(); btn.focus(); } });
+});
