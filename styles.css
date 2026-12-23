@@ -889,3 +889,10 @@
     background:#FFF7D6;color:#3B3200;font-size:14.5px;line-height:1.35}
   .free-badge strong{font-weight:800}
   .fb-gift{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--butter);color:#3B3200}
+  /* free first image callout: centred, larger, brand gradient */
+  .gen .free-badge{justify-content:center;text-align:center;background:none;padding:4px 8px 14px;margin:0;gap:10px;font-size:18px;color:#5B5880}
+  .gen .free-badge strong{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-0.01em;
+    background:linear-gradient(95deg,#E9805F 0%,#D9579F 45%,#5B3DF5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gen .fb-gift{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#F4A88E,#E26FB7 55%,#5B3DF5);color:#fff}
+  .gen .fb-gift svg{width:18px;height:18px}
+  @media (max-width:600px){.gen .free-badge{font-size:15px;flex-direction:column;gap:6px}.gen .free-badge strong{font-size:19px}}
