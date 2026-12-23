@@ -35,6 +35,28 @@ PAGES = {  # file: (path, title, description, sitemap priority)
    'Answers about Reelix credits, plans, cancelling, AI-generated presenters and using videos in paid ads.', '0.6'),
  'privacy.html': ('/privacy', 'Privacy Policy – Reelix', 'How Reelix collects, uses and protects your personal data.', '0.2'),
  'terms.html': ('/terms', 'Terms of Service – Reelix', 'The terms for using Reelix.', '0.2'),
+ 'reelix-vs-creatify.html': ('/reelix-vs-creatify', 'Reelix vs Creatify (2027): Pricing, Features and Which to Choose',
+   'An honest Reelix vs Creatify comparison: plans, cost per video and image, AI actors, formats and who each tool suits best.', '0.7'),
+ 'arcads-alternative.html': ('/arcads-alternative', 'Arcads Alternative (2027): Short UGC Ads and Product Images | Reelix',
+   'Looking for an Arcads alternative? Compare Reelix and Arcads on pricing, trials, video length and images. Checked December 2026.', '0.7'),
+ 'makeugc-alternative.html': ('/makeugc-alternative', 'MakeUGC Alternative (2027): Lower Starting Price, Free Image | Reelix',
+   'Compare Reelix and MakeUGC: plans, cost per 10-second video, export quality, trials and images. Checked December 2026.', '0.7'),
+ 'skincare-ugc-ads.html': ('/skincare-ugc-ads', 'AI UGC Ads for Skincare and Beauty Brands | Reelix',
+   'Create UGC-style skincare and beauty ads with AI: routine videos, texture shots and lifestyle product photos for TikTok, Reels and Meta.', '0.7'),
+ 'supplement-ugc-ads.html': ('/supplement-ugc-ads', 'AI UGC Ads for Supplement Brands | Reelix',
+   'Make UGC-style supplement ads with AI: daily-ritual videos, gym-bag shots and product photos, with claims kept compliant.', '0.7'),
+ 'fashion-ugc-ads.html': ('/fashion-ugc-ads', 'AI UGC Ads for Fashion and Apparel Brands | Reelix',
+   'Create fashion and apparel ads with AI: outfit videos, unboxings, lifestyle and studio product photos in every social format.', '0.7'),
+ 'food-beverage-ugc-ads.html': ('/food-beverage-ugc-ads', 'AI UGC Ads for Food and Beverage Brands | Reelix',
+   'Make food and drink ads with AI: pour shots, taste-test clips, café scenes and product photos for TikTok, Reels and Meta.', '0.7'),
+ 'blog/index.html': ('/blog', 'Reelix Blog – UGC Ads, AI Video and Ad Specs',
+   'Guides for DTC and e-commerce brands on UGC ads, AI video, ad specs and creative testing.', '0.6'),
+ 'blog/how-much-does-ugc-cost.html': ('/blog/how-much-does-ugc-cost', 'How Much Does UGC Cost in 2027? Creator Rates vs AI | Reelix',
+   'What UGC creators charge per video in 2026, what pushes the price up, and how AI UGC compares. With real rate data and a budget example.', '0.6'),
+ 'blog/tiktok-ad-specs.html': ('/blog/tiktok-ad-specs', 'TikTok Ad Specs (2027): Sizes, Length and File Rules | Reelix',
+   'Every spec for TikTok in-feed video ads: aspect ratios, minimum resolution, file types, length, file size and safe zones.', '0.6'),
+ 'blog/ugc-ads-without-creators.html': ('/blog/ugc-ads-without-creators', 'How to Make UGC Ads Without Hiring Creators | Reelix',
+   'A step-by-step way to make UGC-style ads with AI: angles, hooks, generating, checking and testing, plus the rules to stay compliant.', '0.6'),
 }
 
 def clean_href(m):
@@ -82,9 +104,16 @@ for fn, (path, title, desc, prio) in PAGES.items():
     f = faq_ld(s)
     if f and fn not in ('privacy.html', 'terms.html'): blocks.append(f)
     if fn not in ('index.html',):
-        blocks.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Reelix", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": title.split(' – ')[0].split(' | ')[0], "item": url}]})
+        crumbs = [{"@type": "ListItem", "position": 1, "name": "Reelix", "item": SITE + "/"}]
+        if path.startswith('/blog/'):
+            crumbs.append({"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog"})
+        crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": title.split(' – ')[0].split(' | ')[0], "item": url})
+        blocks.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs})
+    if path.startswith('/blog/'):
+        blocks.append({"@context": "https://schema.org", "@type": "Article", "headline": title.split(' | ')[0], "description": desc,
+            "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": SITE + "/og.png", "mainEntityOfPage": url,
+            "author": {"@type": "Organization", "name": "Reelix", "url": SITE + "/"},
+            "publisher": {"@type": "Organization", "name": "Reelix", "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"}}})
     ld = ''.join('\n<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False) + '</script>' for b in blocks)
     s = s.replace('</head>', ld + '\n</head>', 1)
     # one H1 per page: promote the first H2 on pages without an H1

@@ -951,3 +951,67 @@
     .hero p.lede{max-width:68ch;font-size:16.5px}
     .gen textarea{min-height:0;height:76px}
   }
+
+  /* ---------- Footer with columns ---------- */
+  footer.ft{padding:64px 0 28px;font-size:15px}
+  footer.ft .ft-grid{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:32px;align-items:start}
+  .ft-brand .logo{color:#fff;margin-bottom:14px}
+  .ft-brand p{max-width:28ch;margin:12px 0}
+  .ft-brand a{color:rgba(255,255,255,.85)}
+  .ft-col{display:flex;flex-direction:column;gap:10px}
+  .ft-col p{color:#fff;font-weight:700;margin-bottom:4px}
+  .ft-col a{color:rgba(255,255,255,.7);text-decoration:none}
+  .ft-col a:hover{color:#fff}
+  footer.ft .ft-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.5)}
+  @media (max-width:1000px){footer.ft .ft-grid{grid-template-columns:repeat(3,1fr)}.ft-brand{grid-column:1/-1}}
+  @media (max-width:560px){footer.ft .ft-grid{grid-template-columns:1fr 1fr}footer.ft .ft-bottom{flex-direction:column}}
+
+  /* ---------- Comparison pages ---------- */
+  .cmp-verdict{background:var(--white)}
+  .vd-grid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .vd{border:1.5px solid #E2E0EE;border-radius:24px;padding:28px 30px}
+  .vd-me{border-color:var(--blue);background:var(--lilac)}
+  .vd h3{font-size:22px;font-weight:800;margin-bottom:14px}
+  .vd ul{list-style:none;display:grid;gap:10px}
+  .vd li{position:relative;padding-left:26px;color:#45425E}
+  .vd li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:4px;background:#CFC6FB}
+  .vd-me li::before{background:var(--blue)}
+  .uct td a,.fine a{color:var(--blue)}
+  .ind-note .note-box{background:#FFF7D6;color:#3B3200;border-radius:18px;padding:20px 24px;max-width:80ch}
+  .ind-note{padding-top:0}
+  @media (max-width:760px){.vd-grid{grid-template-columns:1fr}}
+
+  /* ---------- Blog ---------- */
+  .bl-hero{padding-top:56px}
+  .bl-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .bl-card{display:flex;flex-direction:column;gap:10px;background:var(--lilac);border-radius:24px;padding:28px;text-decoration:none;color:var(--ink);transition:transform .15s}
+  .bl-card:hover{transform:translateY(-3px)}
+  .bl-card h2,.bl-card h3{font-size:22px;font-weight:800;line-height:1.2}
+  .bl-card p{color:#45425E;font-size:15.5px}
+  .bl-tag{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--blue);background:#fff;border-radius:8px;padding:4px 10px}
+  .bl-read{margin-top:auto;font-size:13px;color:#6B6790}
+  .bl-more{background:var(--white);padding-top:24px}
+  @media (max-width:900px){.bl-grid{grid-template-columns:1fr}}
+  .post-wrap{max-width:740px;margin:0 auto;padding:0 24px}
+  .post-hero{background:linear-gradient(160deg,var(--night),#3A22C9);color:#fff;padding:64px 0 56px}
+  .post-crumb{font-size:14px;color:rgba(255,255,255,.7);display:flex;gap:8px;margin-bottom:18px}
+  .post-crumb a{color:#fff}
+  .post-hero h1{font-family:var(--display);font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.05;letter-spacing:-0.02em}
+  .post-lede{margin-top:18px;font-size:19px;color:rgba(255,255,255,.88)}
+  .post-date{margin-top:18px;font-size:13.5px;color:rgba(255,255,255,.6)}
+  .post-body{padding-top:48px;padding-bottom:24px;font-size:18px;line-height:1.7;color:#2A2840}
+  .post-body h2{font-family:var(--display);font-size:28px;font-weight:800;line-height:1.2;margin:44px 0 14px;color:var(--ink)}
+  .post-body p{margin:0 0 18px}
+  .post-body ul,.post-body ol{margin:0 0 18px;padding-left:24px;display:grid;gap:8px}
+  .post-body a{color:var(--blue)}
+  .post-table{overflow-x:auto;margin:8px 0 24px}
+  .post-table table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+  .post-table th,.post-table td{text-align:left;padding:12px 14px;border-bottom:1px solid #E2E0EE;vertical-align:top}
+  .post-table thead th{background:var(--lilac);font-weight:700;color:var(--ink)}
+  .post-cta{margin:48px 0 32px;background:var(--lilac);border-radius:24px;padding:28px 30px}
+  .post-cta h2{margin-top:0}
+  .post-cta .btn{margin-top:6px}
+  .post-sources{border-top:1px solid #E2E0EE;padding-top:20px;font-size:15px}
+  .post-sources h2{font-size:18px;margin:0 0 10px}
+  .post-sources ul{gap:6px}
+  .final .intro a{color:#fff;text-decoration:underline;text-underline-offset:3px}

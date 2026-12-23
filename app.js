@@ -274,6 +274,21 @@ document.querySelectorAll('.reels-track').forEach(track=>{
   [...track.children].forEach(card=>{ const c=card.cloneNode(true); c.setAttribute('aria-hidden','true'); track.appendChild(c); });
 });
 
+// ---------- Speed: videos only download and play when they are on screen ----------
+const lazyIO = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+  entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) {
+      if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.preload = 'auto'; }
+      v.play().catch(() => {});
+    } else if (!v.paused) v.pause();
+  });
+}, { rootMargin: '200px 0px' }) : null;
+function lazyVideo(v) {
+  if (lazyIO) lazyIO.observe(v);
+  else if (v.dataset.src) { v.src = v.dataset.src; v.autoplay = true; }
+}
+document.querySelectorAll('video[data-src]').forEach(lazyVideo);
+
 // Put real videos or images into the phones.
 // Each phone has data-video="videos/reelN.mp4". Upload a file with that name and it appears.
 // Images work too: change the name to e.g. videos/reel3.jpg. Missing files keep the drawing.
@@ -285,13 +300,14 @@ document.querySelectorAll('.phone[data-video]').forEach(phone => {
   const el = document.createElement(isImage ? 'img' : 'video');
   if (isImage) { const cap = phone.querySelector('.shot-cap'); el.alt = cap ? 'Example ad made with Reelix: ' + cap.textContent.trim() : 'Example ad made with Reelix'; el.loading = 'lazy'; el.className = 'media'; }
   else {
-    Object.assign(el, { muted: true, loop: true, autoplay: true, playsInline: true, preload: 'metadata' });
+    Object.assign(el, { muted: true, loop: true, playsInline: true, preload: 'none' });
     el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.className = 'media';
   }
   el.addEventListener(isImage ? 'load' : 'loadeddata', () => phone.classList.add('has-video'));
   el.addEventListener('error', () => el.remove());
-  el.src = src;
+  if (isImage) el.src = src; else el.dataset.src = src;
   screen.prepend(el);
+  if (!isImage) lazyVideo(el);
 });
 
 // ---------- Home: use case tabs ----------
