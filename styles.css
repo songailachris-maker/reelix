@@ -884,3 +884,8 @@
   @media (max-width:1100px){.flow{grid-template-columns:1fr}.fl-core{padding:44px 0}.fl-core::before,.fl-core::after{width:2px}}
   @media (max-width:640px){.fl-row{grid-template-columns:1fr}}
   .fl-url{word-break:normal}
+  /* free first image callout on the generator */
+  .free-badge{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:14px;
+    background:#FFF7D6;color:#3B3200;font-size:14.5px;line-height:1.35}
+  .free-badge strong{font-weight:800}
+  .fb-gift{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--butter);color:#3B3200}

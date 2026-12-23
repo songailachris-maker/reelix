@@ -75,20 +75,21 @@
       </div>
 
       <div class="gen" id="generator">
+        <p class="free-badge"><span class="fb-gift" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span><strong>Your first image is free.</strong> No card, no sign-up. Try it now.</span></p>
         <div class="tabs" role="tablist" aria-label="What do you want to make?">
-          <button class="tab" type="button" role="tab" aria-selected="true" data-mode="text">Text to video</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-mode="url">URL to video</button>
+          <button class="tab" type="button" role="tab" aria-selected="true" data-mode="text">Text to image</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-mode="url">URL to image</button>
         </div>
 
-        <form class="gen-form" id="gen-form" data-kind="video" novalidate>
+        <form class="gen-form" id="gen-form" novalidate>
           <div class="pbox">
             <div class="field" data-for="url" hidden>
               <label for="gen-url" class="vh">Product page link</label>
               <input id="gen-url" type="url" placeholder="Paste your product page link" autocomplete="url">
             </div>
             <div class="field" data-for="text">
-              <label for="gen-text" class="vh">Describe the video</label>
-              <textarea id="gen-text" rows="3" placeholder="Describe the video, e.g. a woman unboxing our serum at her bathroom sink, talking to camera. Add your product link for better results."></textarea>
+              <label for="gen-text" class="vh">Describe the image</label>
+              <textarea id="gen-text" rows="3" placeholder="Describe the image you want, e.g. our serum on a marble bathroom shelf, soft morning light. Add your product link for better results."></textarea>
               <div class="url-inline" id="url-inline" hidden>
                 <input id="gen-text-url" type="url" placeholder="https://yourstore.com/products/..." aria-label="Product link">
                 <button type="button" class="mini" id="url-save">Add</button>
@@ -105,45 +106,20 @@
                 </button>
                 <div class="ratio-pop" id="ratio-pop" hidden>
                   <p class="ratio-title">Aspect ratio</p>
-                  <div class="ratio-grid" role="listbox" aria-label="Aspect ratio" data-ratios="9:16,16:9,1:1,4:5"></div>
+                  <div class="ratio-grid" role="listbox" aria-label="Aspect ratio"></div>
                 </div>
               </div>
 
-              <div class="vopts">
-                <div class="ratio-wrap dd" data-dd="duration">
-                  <button type="button" class="pill dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Length"><span class="dd-label">5s</span><span class="caret" aria-hidden="true"></span></button>
-                  <div class="ratio-pop dd-pop" hidden>
-                    <p class="ratio-title">Length</p>
-                    <div class="ratio-grid dd-grid" role="listbox" aria-label="Length">
-                      <button type="button" class="ratio-opt" role="option" aria-selected="true" data-v="5">5s<small data-cost="5"></small></button>
-                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="10">10s<small data-cost="10"></small></button>
-                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="15">15s<small data-cost="15"></small></button>
-                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="30">30s<small data-cost="30"></small></button>
-                    </div>
-                  </div>
-                </div>
-                <div class="ratio-wrap dd" data-dd="res">
-                  <button type="button" class="pill dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Quality"><span class="dd-label">720p</span><span class="caret" aria-hidden="true"></span></button>
-                  <div class="ratio-pop dd-pop" hidden>
-                    <p class="ratio-title">Quality</p>
-                    <div class="ratio-grid dd-grid" role="listbox" aria-label="Quality">
-                      <button type="button" class="ratio-opt" role="option" aria-selected="true" data-v="720p">720p<small>HD</small></button>
-                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="1080p">1080p<small>Full HD · Business</small></button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <button class="btn gen-btn" type="submit" id="gen-btn">Generate video</button>
+              <button class="btn gen-btn" type="submit" id="gen-btn">Generate image</button>
             </div>
           </div>
-          <p class="cost-note">This video uses <strong id="cost-val">13 credits</strong>. 1080p needs the Business plan.</p>
           <p class="gen-error" id="gen-error" role="alert"></p>
         </form>
 
         <!-- shown after Generate, until the AI is connected -->
         <div class="gen-result" id="gen-result" hidden>
           <div class="gen-progress" aria-hidden="true"><span></span></div>
-          <p class="gen-result-title" id="gen-title" role="status">Video generation opens soon</p>
+          <p class="gen-result-title" id="gen-title" role="status">Generation opens soon</p>
           <p class="gen-result-text" id="gen-msg">Reelix is in early access. Leave your email and we'll let you know when you can create this.</p>
           <figure class="gen-preview" id="gen-preview" hidden>
             <img id="gen-img" alt="Your generated image, with a preview watermark" draggable="false">
@@ -157,7 +133,6 @@
             <input type="hidden" name="request" id="w-request">
             <input type="hidden" name="ratio" id="w-ratio">
             <input type="hidden" name="link" id="w-link">
-            <input type="hidden" name="video" id="w-video">
             <label for="email0" style="position:absolute;left:-9999px">Email</label>
             <input id="email0" type="email" name="email" placeholder="you@yourstore.com" required autocomplete="email">
             <button class="btn" type="submit">Join the waitlist</button>
