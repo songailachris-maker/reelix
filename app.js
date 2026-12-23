@@ -283,7 +283,7 @@ document.querySelectorAll('.phone[data-video]').forEach(phone => {
   const screen = phone.querySelector('.screen');
   const isImage = /\.(jpe?g|png|webp|avif)$/i.test(src);
   const el = document.createElement(isImage ? 'img' : 'video');
-  if (isImage) { el.alt = ''; el.loading = 'lazy'; el.className = 'media'; }
+  if (isImage) { const cap = phone.querySelector('.shot-cap'); el.alt = cap ? 'Example ad made with Reelix: ' + cap.textContent.trim() : 'Example ad made with Reelix'; el.loading = 'lazy'; el.className = 'media'; }
   else {
     Object.assign(el, { muted: true, loop: true, autoplay: true, playsInline: true, preload: 'metadata' });
     el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.className = 'media';
@@ -321,7 +321,7 @@ document.querySelectorAll('.phone[data-video]').forEach(phone => {
 /*
   REAL DATA GOES HERE. While a value is null, that part stays hidden on the live site.
   To review the design with sample numbers, open the site with ?design=1 at the end,
-  e.g. https://getreelix.xyz/?design=1  (sample data is clearly labelled there).
+  e.g. https://getreelix.ai/?design=1  (sample data is clearly labelled there).
 */
 const SOCIAL_PROOF = {
   rating: null,        // e.g. 4.6
@@ -394,7 +394,7 @@ const SAMPLE = {
   else {
     renderEmpty();
     // Real reviews from the Google Sheet (via /api/reviews)
-    if(rv && location.protocol.startsWith('http')){
+    if((rv || document.getElementById('testimonials')) && location.protocol.startsWith('http')){
       fetch('/api/reviews').then(r=>r.ok?r.json():null).then(d=>{
         if(!d) return;
         if(d.count>0 && d.rating) renderBar(d.rating,d.count,false);

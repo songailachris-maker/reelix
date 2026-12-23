@@ -111,7 +111,7 @@ async function fetchPage(u) {
   for (let hop = 0; hop < 4; hop++) {
     const r = await fetch(url, {
       redirect: 'manual', signal: AbortSignal.timeout(8000),
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ReelixBot/1.0; +https://getreelix.xyz)', Accept: 'text/html,application/xhtml+xml' },
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ReelixBot/1.0; +https://getreelix.ai)', Accept: 'text/html,application/xhtml+xml' },
     });
     if (r.status >= 300 && r.status < 400 && r.headers.get('location')) {
       url = await assertPublicUrl(new URL(r.headers.get('location'), url).href);

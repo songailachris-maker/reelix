@@ -6,7 +6,7 @@ page titles and descriptions, structured data, and clean internal links.
 Safe to run again whenever the domain or pages change.
 """
 import re, sys, json, glob, html, os, datetime
-SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://getreelix.xyz').rstrip('/')
+SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://getreelix.ai').rstrip('/')
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TODAY = datetime.date.today().isoformat()
 
