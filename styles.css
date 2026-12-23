@@ -927,3 +927,27 @@
   .for-3 .for-item{grid-column:span 2}
   .for-3 .for-item:nth-child(n+4){grid-column:span 3}
   @media (max-width:980px){.for-grid.for-3{grid-template-columns:1fr}.for-3 .for-item,.for-3 .for-item:nth-child(n+4){grid-column:auto}}
+  /* tighter hero so the whole generator fits on a laptop screen */
+  .hero{padding-top:32px}
+  .hero .reviews{margin-bottom:10px}
+  .hero p.lede{margin-top:16px}
+  .gen{margin-top:28px}
+  .hero h1{font-size:clamp(44px,5.6vw,76px)}
+  @media (max-width:480px){.hero{padding-top:28px}}
+  /* laptop screens: keep the whole generator above the fold */
+  @media (min-width:900px) and (max-height:900px){
+    .hero{padding-top:22px}
+    .hero .reviews{margin-bottom:6px}
+    .hero .badge,.hero .eyebrow{margin-bottom:0}
+    .hero h1{font-size:clamp(44px,4.6vw,64px);margin-top:10px}
+    .hero p.lede{font-size:17px;margin-top:12px;max-width:60ch}
+    .gen{margin-top:22px}
+    .gen .free-badge{padding-bottom:10px}
+    .gen textarea{min-height:64px}
+  }
+  @media (min-width:900px) and (max-height:900px){
+    .hero .hero-badge{margin-bottom:6px}
+    .hero h1{margin-top:8px;font-size:clamp(44px,4.4vw,60px)}
+    .hero p.lede{max-width:68ch;font-size:16.5px}
+    .gen textarea{min-height:0;height:76px}
+  }
