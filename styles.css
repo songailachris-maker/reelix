@@ -896,3 +896,29 @@
   .gen .fb-gift{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#F4A88E,#E26FB7 55%,#5B3DF5);color:#fff}
   .gen .fb-gift svg{width:18px;height:18px}
   @media (max-width:600px){.gen .free-badge{font-size:15px;flex-direction:column;gap:6px}.gen .free-badge strong{font-size:19px}}
+
+  /* ---------- Features: brand memory + 3 audiences ---------- */
+  .memory{background:var(--white)}
+  .mem-track{list-style:none;margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+  .mem-track::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;border-radius:3px;background:linear-gradient(90deg,#F4A88E,#E26FB7 50%,#5B3DF5)}
+  .mem-track li{position:relative;padding:40px 32px 0 0}
+  .mem-track li::before{content:"";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:#fff;border:4px solid #5B3DF5}
+  .mem-track li:nth-child(1)::before{border-color:#F09A6A}.mem-track li:nth-child(2)::before{border-color:#D86BC4}
+  .mem-when{font-size:13px;font-weight:700;color:#6B6790;margin-bottom:6px}
+  .mem-track h3{font-size:24px;font-weight:800;margin-bottom:8px}
+  .mem-track p:not(.mem-when){color:#45425E;max-width:34ch}
+  .mem-grid{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .mem-card{background:var(--lilac);border-radius:20px;padding:24px}
+  .mem-card h3{font-size:18px;font-weight:800;margin-bottom:6px}
+  .mem-card p{font-size:15px;color:#45425E}
+  .mem-note{margin-top:24px;font-size:14px;color:#6B6790;max-width:70ch}
+  .for-grid.for-3{grid-template-columns:repeat(3,1fr);gap:20px}
+  .for-3 .for-item{padding:32px}
+  .for-3 .for-item h3{font-size:26px}
+  @media (max-width:980px){.mem-grid{grid-template-columns:1fr 1fr}.for-grid.for-3{grid-template-columns:1fr}}
+  @media (max-width:760px){
+    .mem-track{grid-template-columns:1fr;gap:28px;padding-left:34px}
+    .mem-track::before{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,#F4A88E,#E26FB7 50%,#5B3DF5)}
+    .mem-track li{padding:0}.mem-track li::before{left:-34px}
+  }
+  @media (max-width:480px){.mem-grid{grid-template-columns:1fr}}
