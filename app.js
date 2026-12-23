@@ -326,7 +326,8 @@ document.querySelectorAll('.phone[data-video]').forEach(phone => {
 const SOCIAL_PROOF = {
   rating: null,        // e.g. 4.6
   reviews: null,       // e.g. 312
-  reviewsUrl: null,    // e.g. "https://www.trustpilot.com/review/getreelix.ai"
+  reviewsUrl: null,    // e.g. "https://www.trustpilot.com/review/getreelix.ai" (leave null to keep the bar unclickable)
+  // Normally leave rating/reviews null: they come from your Google Sheet through /api/reviews.
   results: null,       // real charts: same shape as SAMPLE.results below
   showIllustration: true // until real results exist, show the sample charts publicly, labelled as an illustration
 };
@@ -356,20 +357,49 @@ const SAMPLE = {
 
   // Review bar
   const rv=document.getElementById('reviews');
-  if(rv && data.rating && data.reviews){
-    document.getElementById('rv-score').textContent=data.rating.toFixed(1)+'/5';
-    document.getElementById('rv-count').textContent=data.reviews.toLocaleString('en-US');
-    rv.querySelector('.rv-fill').style.width=(data.rating/5*100)+'%';
-    rv.setAttribute('aria-label',`Rated ${data.rating} out of 5 from ${data.reviews} reviews`);
+  function renderBar(rating,count,isSample){
+    if(!rv) return;
+    rv.querySelector('.rv-stars').hidden=false;
+    document.getElementById('rv-link').hidden=false;
+    document.getElementById('rv-empty').hidden=true;
+    document.getElementById('rv-score').textContent=rating.toFixed(1)+'/5';
+    document.getElementById('rv-count').textContent=count.toLocaleString('en-US');
+    rv.querySelector('.rv-fill').style.width=(rating/5*100)+'%';
+    rv.setAttribute('aria-label',`Rated ${rating} out of 5 from ${count} reviews`);
     if(data.reviewsUrl){ const a=document.getElementById('rv-link'); a.href=data.reviewsUrl; a.target='_blank'; a.rel='noopener'; }
-    document.getElementById('rv-sample').hidden=!usingSample('rating');
+    document.getElementById('rv-sample').hidden=!isSample;
     rv.hidden=false;
-  } else if(rv){
-    // No real reviews yet: keep the bar in place with an honest message
+  }
+  function renderEmpty(){
+    if(!rv) return;
     rv.querySelector('.rv-stars').hidden=true;
     document.getElementById('rv-link').hidden=true;
     document.getElementById('rv-empty').hidden=false;
     rv.hidden=false;
+  }
+  function renderCards(list){
+    const sec=document.getElementById('testimonials'), grid=document.getElementById('tm-grid');
+    if(!sec || !list.length) return;
+    const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    grid.innerHTML=list.map(r=>`<figure class="tm">
+      <div class="tm-stars" aria-label="${r.rating} out of 5 stars">${'★'.repeat(r.rating)}<span>${'★'.repeat(5-r.rating)}</span></div>
+      <blockquote>${esc(r.text)}</blockquote>
+      <figcaption><strong>${esc(r.name)}</strong>${r.company?`<span>${esc(r.company)}</span>`:''}${r.label!=='Customer'?`<em>${esc(r.label)}</em>`:''}</figcaption>
+    </figure>`).join('');
+    sec.hidden=false;
+  }
+  if(SOCIAL_PROOF.rating && SOCIAL_PROOF.reviews){ renderBar(SOCIAL_PROOF.rating,SOCIAL_PROOF.reviews,false); }
+  else if(design){ renderBar(SAMPLE.rating,SAMPLE.reviews,true); }
+  else {
+    renderEmpty();
+    // Real reviews from the Google Sheet (via /api/reviews)
+    if(rv && location.protocol.startsWith('http')){
+      fetch('/api/reviews').then(r=>r.ok?r.json():null).then(d=>{
+        if(!d) return;
+        if(d.count>0 && d.rating) renderBar(d.rating,d.count,false);
+        if(d.reviews && d.reviews.length) renderCards(d.reviews);
+      }).catch(()=>{});
+    }
   }
 
   // Results charts
