@@ -922,3 +922,8 @@
     .mem-track li{padding:0}.mem-track li::before{left:-34px}
   }
   @media (max-width:480px){.mem-grid{grid-template-columns:1fr}}
+  /* 5 audience cards: 3 on top, 2 below */
+  .for-grid.for-3{grid-template-columns:repeat(6,1fr)}
+  .for-3 .for-item{grid-column:span 2}
+  .for-3 .for-item:nth-child(n+4){grid-column:span 3}
+  @media (max-width:980px){.for-grid.for-3{grid-template-columns:1fr}.for-3 .for-item,.for-3 .for-item:nth-child(n+4){grid-column:auto}}
