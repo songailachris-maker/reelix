@@ -24,6 +24,7 @@
 
 
 
+
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is text to video?", "acceptedAnswer": {"@type": "Answer", "text": "You describe a scene, and Reelix generates a short video to match. Add your product link for better results."}}, {"@type": "Question", "name": "How long can videos be?", "acceptedAnswer": {"@type": "Answer", "text": "5, 10, 15 or 30 seconds. Longer talking-presenter videos are planned for the Business plan."}}, {"@type": "Question", "name": "Which formats can I make?", "acceptedAnswer": {"@type": "Answer", "text": "9:16 for TikTok, Reels and Shorts, 16:9 for YouTube, plus 1:1 and 4:5 for feeds."}}, {"@type": "Question", "name": "Are the people real?", "acceptedAnswer": {"@type": "Answer", "text": "No. Presenters and voices are AI-generated. Label AI content where TikTok, Meta and YouTube ask you to."}}, {"@type": "Question", "name": "How many credits does a video use?", "acceptedAnswer": {"@type": "Answer", "text": "2.5 credits per second at 720p and 5 per second at 1080p. A 5-second 720p video uses 13 credits."}}, {"@type": "Question", "name": "When can I start making videos?", "acceptedAnswer": {"@type": "Answer", "text": "Video generation is opening soon. Join the waitlist to get early access first."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Reelix", "item": "https://www.getreelix.xyz/"}, {"@type": "ListItem", "position": 2, "name": "AI Text to Video Generator for Product Ads", "item": "https://www.getreelix.xyz/text-to-video"}]}</script>
 </head>
@@ -76,9 +77,17 @@
       </div>
 
       <div class="gen" id="generator">
+        <div class="tabs" role="tablist" aria-label="What do you want to make?">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-mode="text">Text to video</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-mode="url">URL to video</button>
+        </div>
 
         <form class="gen-form" id="gen-form" data-kind="video" novalidate>
           <div class="pbox">
+            <div class="field" data-for="url" hidden>
+              <label for="gen-url" class="vh">Product page link</label>
+              <input id="gen-url" type="url" placeholder="Paste your product page link" autocomplete="url">
+            </div>
             <div class="field" data-for="text">
               <label for="gen-text" class="vh">Describe the video</label>
               <textarea id="gen-text" rows="3" placeholder="Describe the video, e.g. a woman unboxing our serum at her bathroom sink, talking to camera. Add your product link for better results."></textarea>
@@ -240,7 +249,7 @@
   <section class="block pillars-sec">
     <div class="wrap">
       <div class="pillars"><div class="pillar"><svg class="pi" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9"/><path d="M15 25h10M16 29h8M20 11a7 7 0 0 0-4 12.7V25h8v-1.3A7 7 0 0 0 20 11z"/></svg><p><strong>Real-looking people, no casting.</strong> Reelix creates presenters who review, unbox and demo your product, so you never chase creators.</p></div><div class="pillar"><svg class="pi" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9"/><rect x="14" y="10" width="12" height="20" rx="3"/><path d="M18 26h4"/></svg><p><strong>Every placement, covered.</strong> 9:16, 16:9, 1:1 and 4:5, from 5 to 30 seconds, in 720p or Full HD.</p></div><div class="pillar"><svg class="pi" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9"/><path d="M11 20l17-8-6 17-3-7z"/></svg><p><strong>Built for testing.</strong> Change the hook, scene or presenter and generate again. New versions in minutes, not weeks.</p></div></div>
-      <div class="numbers"><div class="num"><p class="num-pre">Up to</p><p class="num-big">98%</p><p class="num-txt">lower cost per video than hiring a UGC creator</p></div><div class="num"><p class="num-pre">&nbsp;</p><p class="num-big">5–30s</p><p class="num-txt">videos for TikTok, Reels and Shorts</p></div><div class="num"><p class="num-pre">&nbsp;</p><p class="num-big">4</p><p class="num-txt">video formats, from 9:16 to 16:9</p></div><div class="num"><p class="num-pre">&nbsp;</p><p class="num-big">0</p><p class="num-txt">creators to brief</p></div></div>
+      <div class="numbers"><div class="num"><p class="num-pre">Up to</p><p class="num-big">98%</p><p class="num-txt">lower cost per video than hiring a UGC creator</p></div><div class="num"><p class="num-pre">&nbsp;</p><p class="num-big num-wide">5–30s</p><p class="num-txt">videos for TikTok, Reels and Shorts</p></div><div class="num"><p class="num-pre">&nbsp;</p><p class="num-big">4</p><p class="num-txt">video formats, from 9:16 to 16:9</p></div><div class="num"><p class="num-pre">&nbsp;</p><p class="num-big">0</p><p class="num-txt">creators to brief</p></div></div>
       <p class="num-note">Video cost: a 5-second 720p video (13 credits) on the Pro plan, about €1.80, vs a $154 average UGC creator collaboration (Collabstr 2026).</p>
     </div>
   </section>
