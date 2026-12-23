@@ -364,6 +364,7 @@ const SAMPLE = {
     document.getElementById('rv-empty').hidden=true;
     document.getElementById('rv-score').textContent=rating.toFixed(1)+'/5';
     document.getElementById('rv-count').textContent=count.toLocaleString('en-US');
+    document.getElementById('rv-word').textContent= count===1?'review':'reviews';
     rv.querySelector('.rv-fill').style.width=(rating/5*100)+'%';
     rv.setAttribute('aria-label',`Rated ${rating} out of 5 from ${count} reviews`);
     if(data.reviewsUrl){ const a=document.getElementById('rv-link'); a.href=data.reviewsUrl; a.target='_blank'; a.rel='noopener'; }
