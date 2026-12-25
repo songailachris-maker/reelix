@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /account
 
 Sitemap: https://www.getreelix.ai/sitemap.xml

@@ -167,8 +167,17 @@ function showResult(state){
   r.classList.toggle('loading',state==='loading');
   r.hidden=false;
 }
-function setResult({title,msg,image,actions,waitlist}){
+function setResult({title,msg,image,actions,waitlist,download,plans}){
   $('gen-title').textContent=title; $('gen-msg').textContent=msg||'';
+  let dl=$('gen-download');
+  if(!dl){ dl=document.createElement('button'); dl.type='button'; dl.className='btn gen-dl'; dl.id='gen-download'; dl.textContent='Download full resolution'; $('gen-preview').after(dl);
+    dl.addEventListener('click',async()=>{ const id=dl.dataset.id; dl.disabled=true; dl.textContent='Preparing…';
+      const r=await window.Reelix.api('/api/download?id='+encodeURIComponent(id));
+      dl.disabled=false; dl.textContent='Download full resolution';
+      if(r.ok && r.data.url) location.href=r.data.url; else $('gen-msg').textContent=r.data.message||"Couldn't prepare the download. Try again."; }); }
+  dl.hidden=!download; if(download) dl.dataset.id=download;
+  const note=document.querySelector('#gen-actions .gen-actions-note');
+  if(note) note.textContent = plans ? 'Top up credits or upgrade your plan on the pricing page.' : (window.REELIX_PAYMENTS ? 'Subscribe to download in full resolution and keep creating.' : 'Plans open soon. Join the waitlist to get the full-quality version first.');
   $('gen-msg').hidden=!msg;
   $('gen-preview').hidden=!image;
   if(image){ $('gen-img').src=image.src; $('gen-img').width=image.w; $('gen-img').height=image.h; }
@@ -202,10 +211,15 @@ $('gen-form').addEventListener('submit',async e=>{
   showResult('loading');
   $('gen-result').scrollIntoView({behavior:'smooth',block:'nearest'});
   try{
-    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'reelix'},
+    const tok = window.Reelix ? await window.Reelix.token().catch(()=>null) : null;
+    const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'reelix', ...(tok?{Authorization:'Bearer '+tok}:{})},
       body:JSON.stringify({mode, prompt: mode==='url'?'':val, link: mode==='url'?val:extraLink, ratio, image: mode==='image'?upload:undefined})});
     let data={}; try{ data=await r.json(); }catch{}
-    if(r.ok && data.image){
+    if(r.ok && data.image && data.paid){
+      setResult({title:'Your image is ready', msg:`Saved to your account. ${data.credits} credit${data.credits===1?'':'s'} left.`, image:{src:data.image,w:data.width,h:data.height}, download:data.id});
+    } else if(r.status===402 && data.error==='no_credits'){
+      setResult({title:"You're out of credits", msg:data.message, actions:true, plans:true});
+    } else if(r.ok && data.image){
       setResult({title:"Here's your free preview", msg:'Choose a plan to download it in full resolution and keep creating.', image:{src:data.image,w:data.width,h:data.height}, actions:true, waitlist:true});
     } else if(r.status===402){
       setResult({title:"You've used your free image", msg:'Choose a plan to keep creating images and videos.', actions:true, waitlist:true});
@@ -228,41 +242,35 @@ $('gen-form').addEventListener('submit',async e=>{
 // ---------- Menu ----------
 const burger=document.getElementById('burger'), menu=document.getElementById('menu');
 burger.addEventListener('click',()=>{ const o=menu.classList.toggle('open'); burger.setAttribute('aria-expanded',o); burger.setAttribute('aria-label',o?'Close menu':'Open menu'); });
-if (menu.querySelector('.menu-login')) menu.querySelector('.menu-login').addEventListener('click',()=>{ document.getElementById('nav-note').hidden=false; });
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }));
-document.getElementById('login-btn').addEventListener('click',()=>{ const n=document.getElementById('nav-note'); n.hidden=!n.hidden; });
+// Log in / Account buttons are handled in auth.js
 
-// ---------- Checkout links ----------
-/*
-  PAYMENTS SETUP
-  Paste each Lemon Squeezy checkout link between the quotes.
-  Until a link is added, its button shows "Subscriptions open soon".
-*/
-const CHECKOUT = {
-  starter_monthly:  "",
-  starter_yearly:   "",
-  pro_monthly:      "",
-  pro_yearly:       "",
-  business_800_monthly:  "",
-  business_800_yearly:   "",
-  business_1600_monthly: "",
-  business_1600_yearly:  "",
-  business_3200_monthly: "",
-  business_3200_yearly:  "",
-  topup100: "",
-  topup300: "",
-  topup600: ""
-};
-function applyCheckout(el){
-  const url=CHECKOUT[el.dataset.checkout];
-  el.href= url || '#';
+// ---------- Checkout (Stripe) ----------
+// Buttons carry data-checkout="pro_yearly", "business_1600_monthly", "topup300" ...
+function applyCheckout(){} // kept for the Business slider below
+async function startCheckout(item, el){
+  const note=document.getElementById('pay-note');
+  const show=html=>{ if(!note) return; note.innerHTML=html; note.hidden=false; note.scrollIntoView({behavior:'smooth',block:'center'}); };
+  if(!window.Reelix){ show('Subscriptions open soon. <a href="#join">Join the waitlist</a> and we\'ll email you when you can subscribe.'); return; }
+  const token=await window.Reelix.token();
+  if(!token){
+    await window.Reelix.ready;
+    if(!window.Reelix.client()){ show('Subscriptions open soon. <a href="#join">Join the waitlist</a> and we\'ll email you when you can subscribe.'); return; }
+    location.href='/login?next='+encodeURIComponent('/pricing?buy='+item); return;
+  }
+  if(el){ el.dataset.label=el.dataset.label||el.textContent; el.textContent='Opening checkout…'; }
+  const r=await window.Reelix.api('/api/checkout',{method:'POST',body:{item}});
+  if(el) el.textContent=el.dataset.label;
+  if(r.ok && r.data.url){ location.href=r.data.url; return; }
+  if(r.status===503) show('Subscriptions open soon. <a href="#join">Join the waitlist</a> and we\'ll email you when you can subscribe.');
+  else show((r.data.message||'Something went wrong. Try again in a moment.').replace(/</g,'&lt;'));
 }
 document.querySelectorAll('[data-checkout]').forEach(el=>{
-  applyCheckout(el);
-  el.addEventListener('click',e=>{
-    if(CHECKOUT[el.dataset.checkout]) return;
-    e.preventDefault(); const n=document.getElementById('pay-note'); if(!n) return; n.hidden=false; n.scrollIntoView({behavior:'smooth',block:'center'});
-  });
+  el.addEventListener('click',e=>{ e.preventDefault(); startCheckout(el.dataset.checkout, el); });
+});
+window.addEventListener('load',()=>{ // coming back from login with ?buy=...
+  const buy=new URLSearchParams(location.search).get('buy');
+  if(buy && /^[a-z0-9_]+$/.test(buy) && window.Reelix) window.Reelix.token().then(t=>{ if(t) startCheckout(buy); });
 });
 
 // ---------- Monthly / yearly toggle + Business credit slider ----------

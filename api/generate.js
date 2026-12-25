@@ -14,6 +14,8 @@ const crypto = require('crypto');
 const dns = require('dns').promises;
 const net = require('net');
 const sharp = require('sharp');
+const supa = require('./_lib/supa');
+const { IMAGE_COST } = require('./_lib/plans');
 
 const FAL_BASE = process.env.FAL_BASE_URL || 'https://fal.run';
 const COOKIE = 'rx_free';
@@ -226,6 +228,38 @@ async function preview(buf) {
 }
 
 // ---------- the endpoint ----------
+// Builds the prompt, calls fal and returns the original image bytes
+async function produce({ mode, prompt, link, ratio, upload }) {
+  let imageUrl = null, title = '';
+  const productLink = mode === 'url' ? link : (/^https?:\/\//i.test(link) ? link : '');
+  if (productLink) ({ image: imageUrl, title } = await productFromUrl(productLink));
+  const style = 'Realistic commercial product photography for a social media ad, natural light, sharp focus. Do not add any text, logos or watermarks.';
+  let fullPrompt;
+  if (upload) {
+    fullPrompt = `Use the first image as the starting point. ${prompt || 'Turn it into a polished, high-quality advertising image.'}` +
+      (imageUrl ? ` The second image shows the product${title ? ` (${title})` : ''}: keep that product exactly as it looks, with the same shape, colours, label and proportions.` : ' Keep any product in the image exactly as it looks: same shape, colours, label and proportions.') +
+      ` ${style}`;
+  } else if (imageUrl) {
+    fullPrompt = `Using the product shown in the reference image${title ? ` (${title})` : ''}, create a new advertising image. Scene: ${prompt || 'a clean, bright lifestyle setting that suits the product'}. Keep the product exactly as it looks: same shape, colours, label and proportions. ${style}`;
+  } else {
+    fullPrompt = `${prompt}. ${style}`;
+  }
+  const outUrl = await falGenerate({ prompt: fullPrompt, ratio, images: [upload, imageUrl].filter(Boolean) });
+  return download(outUrl);
+}
+function errorReply(res, e) {
+  const code = e.code || 'generation_failed';
+  if (!e.code) console.error(e);
+    const messages = {
+      bad_url: "That link doesn't look like a public product page. Check it and try again.",
+      page_unreachable: "Couldn't open that page. Check the link, or try another product page.",
+      no_product_image: "Couldn't find a product photo on that page. Try the product's own page, not a category or home page.",
+      blocked: "That request can't be generated. Try describing it differently.",
+      generation_failed: "Couldn't generate the image this time. Nothing was used up, so try again.",
+    };
+  return fail(res, code === 'generation_failed' ? 502 : 422, code, messages[code] || messages.generation_failed);
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return fail(res, 405, 'method', 'Use POST.');
   // Only accept calls from this site's own pages
@@ -248,10 +282,35 @@ module.exports = async function handler(req, res) {
     if (!upload) return fail(res, 400, 'bad_request', 'Upload a JPG, PNG or WebP image to start from.');
   }
 
-  // 1 free image per visitor
-  if (freeUsedByCookie(req)) return fail(res, 402, 'free_used', "You've used your free image. Choose a plan to keep creating.");
+  // Logged-in users with credits: a paid generation, saved in full resolution to their account
+  const user = supa.configured() ? await supa.getUser(supa.bearer(req)) : null;
+  let profile = null;
+  if (user) { try { profile = await supa.ensureProfile(user); } catch (e) { console.error(e); } }
+  if (profile && profile.credits + profile.topup_credits >= IMAGE_COST) {
+    const id = crypto.randomUUID();
+    let left;
+    try { left = await supa.rpc('spend_credits', { p_user: user.id, p_amount: IMAGE_COST, p_reason: 'image', p_ref: 'gen:' + id }); }
+    catch (e) { return fail(res, 402, 'no_credits', "You're out of credits. Top up or upgrade your plan to keep creating."); }
+    try {
+      const original = await produce({ mode, prompt, link, ratio, upload });
+      const meta = await sharp(original).metadata();
+      const ext = meta.format === 'png' ? 'png' : meta.format === 'webp' ? 'webp' : 'jpg';
+      const path = `${user.id}/${id}.${ext}`;
+      await supa.upload(path, original, ext === 'jpg' ? 'image/jpeg' : 'image/' + ext);
+      await supa.insert('generations', { id, user_id: user.id, kind: 'image', mode, prompt: prompt.slice(0, 500), ratio, credits: IMAGE_COST, path, width: meta.width, height: meta.height });
+      const { data, info } = await preview(original);
+      return send(res, 200, { image: 'data:image/webp;base64,' + data.toString('base64'), width: info.width, height: info.height, paid: true, id, credits: left });
+    } catch (e) {
+      await supa.rpc('refund_credits', { p_user: user.id, p_amount: IMAGE_COST, p_ref: 'refund:' + id }).catch(err => console.error('refund failed', err));
+      return errorReply(res, e);
+    }
+  }
+
+  // Everyone else: 1 free preview per visitor
+  const usedMsg = user ? "You're out of credits. Choose a plan or top up to keep creating." : "You've used your free image. Choose a plan to keep creating.";
+  if (freeUsedByCookie(req)) return fail(res, 402, user ? 'no_credits' : 'free_used', usedMsg);
   const ipKey = 'rx:free:ip:' + crypto.createHmac('sha256', secret()).update(clientIp(req)).digest('hex').slice(0, 24);
-  if (await redis(['GET', ipKey])) return fail(res, 402, 'free_used', "You've used your free image. Choose a plan to keep creating.");
+  if (await redis(['GET', ipKey])) return fail(res, 402, user ? 'no_credits' : 'free_used', usedMsg);
   const dayKey = 'rx:free:day:' + new Date().toISOString().slice(0, 10);
   const count = await redis(['INCR', dayKey]);
   if (count === 1) await redis(['EXPIRE', dayKey, 60 * 60 * 48]);
@@ -260,41 +319,13 @@ module.exports = async function handler(req, res) {
     await redis(['DECR', dayKey]);
     return fail(res, 429, 'busy', "Today's free previews are all used up. Try again tomorrow, or join the waitlist.");
   }
-
   try {
-    let imageUrl = null, title = '';
-    const productLink = mode === 'url' ? link : (/^https?:\/\//i.test(link) ? link : '');
-    if (productLink) ({ image: imageUrl, title } = await productFromUrl(productLink));
-
-    const style = 'Realistic commercial product photography for a social media ad, natural light, sharp focus. Do not add any text, logos or watermarks.';
-    let fullPrompt;
-    if (upload) {
-      fullPrompt = `Use the first image as the starting point. ${prompt || 'Turn it into a polished, high-quality advertising image.'}` +
-        (imageUrl ? ` The second image shows the product${title ? ` (${title})` : ''}: keep that product exactly as it looks, with the same shape, colours, label and proportions.` : ' Keep any product in the image exactly as it looks: same shape, colours, label and proportions.') +
-        ` ${style}`;
-    } else if (imageUrl) {
-      fullPrompt = `Using the product shown in the reference image${title ? ` (${title})` : ''}, create a new advertising image. Scene: ${prompt || 'a clean, bright lifestyle setting that suits the product'}. Keep the product exactly as it looks: same shape, colours, label and proportions. ${style}`;
-    } else {
-      fullPrompt = `${prompt}. ${style}`;
-    }
-    const images = [upload, imageUrl].filter(Boolean);
-    const outUrl = await falGenerate({ prompt: fullPrompt, ratio, images });
-    const original = await download(outUrl);
+    const original = await produce({ mode, prompt, link, ratio, upload });
     const { data, info } = await preview(original);
-
     await redis(['SET', ipKey, '1', 'EX', YEAR]);
     return send(res, 200, { image: 'data:image/webp;base64,' + data.toString('base64'), width: info.width, height: info.height, free: true }, { 'Set-Cookie': freeCookie() });
   } catch (e) {
     await redis(['DECR', dayKey]);
-    const code = e.code || 'generation_failed';
-    if (!e.code) console.error(e);
-    const messages = {
-      bad_url: "That link doesn't look like a public product page. Check it and try again.",
-      page_unreachable: "Couldn't open that page. Check the link, or try another product page.",
-      no_product_image: "Couldn't find a product photo on that page. Try the product's own page, not a category or home page.",
-      blocked: "That request can't be generated. Try describing it differently.",
-      generation_failed: "Couldn't generate the image this time. Your free image wasn't used, so try again.",
-    };
-    return fail(res, code === 'generation_failed' ? 502 : 422, code, messages[code] || messages.generation_failed);
+    return errorReply(res, e);
   }
 };

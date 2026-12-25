@@ -127,5 +127,5 @@ for fn, (path, title, desc, prio) in PAGES.items():
 urls = ''.join(f'  <url><loc>{SITE}{v[0]}</loc><lastmod>{TODAY}</lastmod><priority>{v[3]}</priority></url>\n'
                for k, v in PAGES.items() if os.path.exists(os.path.join(ROOT, k)))
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
-open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n')
+open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /account\n\nSitemap: {SITE}/sitemap.xml\n')
 print('SEO build done for', SITE)

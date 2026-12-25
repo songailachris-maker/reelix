@@ -1,6 +1,17 @@
 {
   "cleanUrls": true,
   "functions": {
-    "api/generate.js": { "maxDuration": 60 }
-  }
+    "api/generate.js": {
+      "maxDuration": 60
+    },
+    "api/stripe-webhook.js": {
+      "maxDuration": 30
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron-credits",
+      "schedule": "17 6 * * *"
+    }
+  ]
 }

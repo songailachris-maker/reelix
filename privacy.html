@@ -26,6 +26,8 @@
 
 
 
+
+
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Reelix", "item": "https://www.getreelix.ai/"}, {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://www.getreelix.ai/privacy"}]}</script>
 </head>
 <body>
@@ -64,13 +66,15 @@
   <section class="block page-top legal">
     <div class="wrap">
       <h1>Privacy Policy</h1>
-      <p class="legal-date">Last updated: 22 December 2026</p>
+      <p class="legal-date">Last updated: 25 December 2026</p>
 
       <p>This policy explains what personal data Reelix collects, why, and what your rights are. Reelix is run by MB Songaila ir Partneriai, Vilnius, Lithuania ("we", "us"). You can reach us at <a href="mailto:hello@getreelix.ai">hello@getreelix.ai</a>.</p>
 
       <h2>What we collect</h2>
       <ul>
         <li><strong>Your email address</strong>, when you join the waitlist, together with anything you typed into the generator at that moment (your prompt, product link, format and video settings).</li>
+        <li><strong>Your account details</strong>, when you log in: your email address, and your name and profile picture if you log in with Google. We also keep your plan, credit balance and the images you create while logged in.</li>
+        <li><strong>Billing details</strong>, when you subscribe or buy credits. Payments are handled by Stripe, which acts as the seller of record and stores your card details. We only receive your customer ID, plan and payment status, never your card number.</li>
         <li><strong>Prompts, product links, uploaded images and generated images</strong>, when you use the image generator. If you give us a product link, we open that page to find the product photo. Only upload images you have the right to use.</li>
         <li><strong>Technical data</strong>, such as your IP address and browser type, which our hosting provider records in standard server logs.</li>
         <li><strong>A scrambled (hashed) version of your IP address and one small cookie</strong>, used only to give each visitor one free image and to stop abuse.</li>
@@ -78,7 +82,7 @@
 
       <h2>Why we use it</h2>
       <ul>
-        <li>To create the images you ask for (to provide the service you requested).</li>
+        <li>To create the images you ask for, run your account and process your subscription (to provide the service you requested and fulfil our contract with you).</li>
         <li>To email you about early access and the launch of Reelix (based on your consent, which you can withdraw at any time).</li>
         <li>To limit free images and protect the service from misuse (our legitimate interest in keeping Reelix running and affordable).</li>
         <li>To understand what people want to create, so we can improve Reelix (our legitimate interest).</li>
@@ -89,6 +93,10 @@
       <ul>
         <li><strong>Vercel</strong> hosts the website and runs the image generator.</li>
         <li><strong>Formspree</strong> receives and stores waitlist sign-ups.</li>
+        <li><strong>Supabase</strong> runs logins and stores your account, credits and saved images (EU region).</li>
+        <li><strong>Stripe</strong> (through Link, its checkout) processes payments, handles sales tax and VAT, and sends your receipts.</li>
+        <li><strong>Google</strong>, if you choose to log in with Google.</li>
+        <li><strong>Resend</strong> sends login emails.</li>
         <li><strong>fal.ai</strong> runs the AI models that create images from your prompt, uploaded image and product photo.</li>
         <li><strong>Upstash</strong>, if enabled, stores the hashed IP address used for the free-image limit.</li>
         <li><strong>Google Fonts</strong> delivers the fonts on this site, which means your browser connects to Google's servers.</li>
@@ -96,13 +104,14 @@
       <p>Some of these providers are based in the United States. Where data leaves the EU, it's protected by the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
 
       <h2>Cookies</h2>
-      <p>We use one cookie, <code>rx_free</code>, which remembers that you've used your free image. It's needed for the service to work, contains no personal details and lasts one year. We don't use advertising or tracking cookies.</p>
+      <p>We use one cookie, <code>rx_free</code>, which remembers that you've used your free image. When you log in, your browser also stores a login token in local storage so you stay logged in. Both are needed for the service to work. We don't use advertising or tracking cookies.</p>
 
       <h2>How long we keep it</h2>
       <ul>
         <li>Waitlist emails: until you ask us to remove you, or 12 months after Reelix launches, whichever comes first.</li>
         <li>Hashed IP addresses and the free-image cookie: up to one year.</li>
-        <li>Prompts, uploaded images and generated images: we don't store them after sending you the preview. We ask fal.ai not to keep them in its request history, although it may keep records under its own policy.</li>
+        <li>Free previews: we don't store your prompt, uploaded image or the generated image after sending you the preview. We ask fal.ai not to keep them in its request history, although it may keep records under its own policy.</li>
+        <li>Your account and the images you create while logged in: until you delete them or close your account. Billing records are kept as long as tax law requires (usually 10 years in Lithuania).</li>
       </ul>
 
       <h2>Your rights</h2>
@@ -131,5 +140,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="/auth.js"></script>
 </body>
 </html>
