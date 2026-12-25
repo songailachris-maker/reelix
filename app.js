@@ -144,7 +144,7 @@ function setResult({title,msg,image,actions,waitlist}){
   document.querySelectorAll('#gen-result .form-note, #gen-result .consent').forEach(n=>n.hidden=!waitlist);
 }
 const OPENS_SOON={title: kind==='video'?'Video generation opens soon':'Generation opens soon', msg:"Reelix is in early access. Leave your email and we'll let you know when you can create this.", waitlist:true};
-if($('gen-img')){ $('gen-img').addEventListener('contextmenu',e=>e.preventDefault()); }
+if($('gen-preview')){ ['contextmenu','dragstart','copy'].forEach(ev=>$('gen-preview').addEventListener(ev,e=>e.preventDefault())); }
 
 $('gen-form').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -172,7 +172,7 @@ $('gen-form').addEventListener('submit',async e=>{
       body:JSON.stringify({mode, prompt: mode==='url'?'':val, link: mode==='url'?val:extraLink, ratio})});
     let data={}; try{ data=await r.json(); }catch{}
     if(r.ok && data.image){
-      setResult({title:"Here's your free preview", msg:'Choose a plan to download it in full quality, without the watermark, and keep creating.', image:{src:data.image,w:data.width,h:data.height}, actions:true, waitlist:true});
+      setResult({title:"Here's your free preview", msg:'Choose a plan to download it in full resolution and keep creating.', image:{src:data.image,w:data.width,h:data.height}, actions:true, waitlist:true});
     } else if(r.status===402){
       setResult({title:"You've used your free image", msg:'Choose a plan to keep creating images and videos.', actions:true, waitlist:true});
     } else if(r.status===503 || r.status===404 || r.status===405){

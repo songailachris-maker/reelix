@@ -1015,3 +1015,7 @@
   .post-sources h2{font-size:18px;margin:0 0 10px}
   .post-sources ul{gap:6px}
   .final .intro a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  /* free preview: shown on screen only (no right-click, drag or long-press save) */
+  .gen-preview{position:relative}
+  .gen-preview::after{content:"";position:absolute;inset:0}
+  .gen-preview img{pointer-events:none;max-height:640px}
