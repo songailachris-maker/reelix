@@ -1,4 +1,4 @@
-// Reelix plans and credit packs. Prices in euro cents. Keys match the Stripe price "lookup keys".
+// Reelix plans and credit packs. Prices in cents: the same number in US dollars and euros. Keys match the Stripe price "lookup keys".
 const PLANS = {
   starter_monthly:       { name: 'Starter', interval: 'month', amount: 1900,   credits: 120 },
   starter_yearly:        { name: 'Starter', interval: 'year',  amount: 18000,  credits: 120 },

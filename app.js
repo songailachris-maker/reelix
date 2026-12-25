@@ -1,3 +1,18 @@
+// ---------- Currency: euros in Europe, dollars everywhere else ----------
+// Prices in the page are written as <span class="cur">$</span>19; the symbol switches to € for European visitors.
+window.REELIX_CFG = window.REELIX_CFG || fetch('/api/config').then(r => r.ok ? r.json() : null).catch(() => null);
+let CUR = (() => { try { return localStorage.getItem('rx_cur') === 'eur' ? '€' : '$'; } catch { return '$'; } })();
+function money(str){ return CUR === '€' ? String(str).replace(/\$/g, '€') : String(str); }
+window.REELIX_MONEY = s => money(s);
+function applyCurrency(){ document.querySelectorAll('.cur').forEach(e => { e.textContent = CUR; }); document.dispatchEvent(new Event('reelix:currency')); }
+applyCurrency();
+window.REELIX_CFG.then(cfg => {
+  if (!cfg || !cfg.currency) return;
+  const next = cfg.currency === 'eur' ? '€' : '$';
+  try { localStorage.setItem('rx_cur', cfg.currency); } catch {}
+  if (next !== CUR) { CUR = next; applyCurrency(); }
+});
+
 // Reelix site script, shared by every page
 /*
   WAITLIST SETUP
@@ -281,8 +296,8 @@ const fmt=n=>n.toLocaleString('en-US');
 const DIV=[1,2,4,13,25,30]; // credits per item, same order as chart rows
 function updateBusiness(){
   const t=BIZ[+document.getElementById('biz-tier').value], k= period==='monthly'?'m':'y';
-  document.getElementById('biz-price').textContent='€'+t[k];
-  document.getElementById('biz-billed').textContent= period==='monthly'?'Billed monthly':'€'+fmt(t.y*12)+' billed yearly';
+  document.getElementById('biz-price').textContent=money('$'+t[k]);
+  document.getElementById('biz-billed').textContent= period==='monthly'?'Billed monthly':money('$'+fmt(t.y*12)+' billed yearly');
   document.getElementById('biz-credits').textContent=fmt(t.c)+' credits / month';
   document.getElementById('biz-li').textContent=fmt(t.c)+' standard images, or '+Math.floor(t.c/13)+' short videos';
   document.getElementById('biz-tier').setAttribute('aria-valuetext',fmt(t.c)+' credits per month');
@@ -299,12 +314,13 @@ const periodBtns=[...document.querySelectorAll('.billing button')];
 periodBtns.forEach(b=>b.addEventListener('click',()=>{
   period=b.dataset.period; const k= period==='monthly'?'m':'y';
   periodBtns.forEach(x=>x.setAttribute('aria-checked',x===b));
-  document.querySelectorAll('.plan .price strong[data-m]').forEach(el=>el.textContent='€'+el.dataset[k]);
-  document.querySelectorAll('.plan .billed[data-m]').forEach(el=>el.textContent=el.dataset[k]);
+  document.querySelectorAll('.plan .price strong[data-m]').forEach(el=>el.textContent=money('$'+el.dataset[k]));
+  document.querySelectorAll('.plan .billed[data-m]').forEach(el=>el.textContent=money(el.dataset[k]));
   document.querySelectorAll('[data-plan]').forEach(el=>{ el.dataset.checkout=el.dataset.plan+'_'+period; applyCheckout(el); });
   updateBusiness();
 }));
 updateBusiness();
+document.addEventListener('reelix:currency',()=>{ const on=document.querySelector('.billing button[aria-checked="true"]'); if(on) on.click(); else updateBusiness(); });
 }
 
 // ---------- Credits chart plan switcher (mobile) ----------
@@ -392,10 +408,10 @@ const SOCIAL_PROOF = {
 const SAMPLE = {
   rating: 4.5, reviews: 5394, reviewsUrl: null,
   results: [
-    { title:'Purchases from ads', unit:'', kind:'bars', stats:[['892','purchases'],['€38.40','per purchase']],
+    { title:'Purchases from ads', unit:'', kind:'bars', stats:[['892','purchases'],[money('$38.40'),'per purchase']],
       labels:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],
       values:[38,41,44,52,58,66,71,79,84,93,101,112], marker:3, markerLabel:'More creative' },
-    { title:'Cost per purchase', unit:'€', kind:'line', stats:[['−34%','in 12 weeks']], better:'lower',
+    { title:'Cost per purchase', unit:money('$'), kind:'line', stats:[['−34%','in 12 weeks']], better:'lower',
       labels:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],
       values:[58,57,59,52,49,47,45,44,42,40,39,38.4], marker:3, markerLabel:'More creative' },
     { title:'New ads launched per month', unit:'', kind:'bars', stats:[['6×','more creative tested']],

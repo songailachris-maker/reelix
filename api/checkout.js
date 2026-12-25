@@ -4,6 +4,7 @@ const supa = require('./_lib/supa');
 const { stripe, priceByLookup, configured } = require('./_lib/stripe');
 const { PLANS, TOPUPS } = require('./_lib/plans');
 const { send, readJson, sameOrigin, siteUrl } = require('./_lib/http');
+const { currencyFor } = require('./_lib/currency');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return send(res, 405, { error: 'method' });
@@ -43,6 +44,7 @@ module.exports = async (req, res) => {
       customer,
       client_reference_id: user.id,
       line_items: [{ price: price.id, quantity: 1 }],
+      currency: currencyFor(req), // charge in euros in Europe, dollars elsewhere (each price has both)
       managed_payments: { enabled: true },
       success_url: base + '/account?checkout=success',
       cancel_url: base + '/pricing?checkout=cancelled',

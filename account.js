@@ -30,7 +30,7 @@
       $('portal-btn').hidden = false; $('choose-plan').hidden = true; $('buy-credits').hidden = false;
     } else {
       $('acct-plan').textContent = 'No plan';
-      $('acct-plan-detail').textContent = 'Plans start at €15 a month, billed yearly.';
+      $('acct-plan-detail').textContent = (window.REELIX_MONEY || (x => x))('Plans start at $15 a month, billed yearly.');
       $('portal-btn').hidden = !d.hasBilling; $('portal-btn').textContent = 'Billing history';
       $('choose-plan').hidden = false; $('buy-credits').hidden = true;
     }

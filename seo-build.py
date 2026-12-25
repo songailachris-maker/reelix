@@ -16,7 +16,7 @@ PAGES = {  # file: (path, title, description, sitemap priority)
  'text-to-video.html': ('/text-to-video', 'AI Text to Video Generator for Product Ads – Reelix',
    'Describe a scene or paste a product link and get a UGC-style video ad in minutes. 9:16, 16:9, 1:1 and 4:5, from 5 to 30 seconds.', '0.9'),
  'text-to-image.html': ('/text-to-image', 'AI Product Photo & Text to Image Generator – Reelix',
-   'Create lifestyle and studio product photos from a description or product link. 11 formats for ads and stores, under €0.10 per image.', '0.9'),
+   'Create lifestyle and studio product photos from a description or product link. 11 formats for ads and stores, under $0.10 per image.', '0.9'),
  'facebook-ads-maker.html': ('/facebook-ads-maker', 'Facebook Ads Maker – AI Video & Image Ads | Reelix',
    'Make Facebook ads from your product link: UGC-style videos and product images sized for Feed, Stories and Reels. Ready in minutes.', '0.8'),
  'instagram-ads-maker.html': ('/instagram-ads-maker', 'Instagram Ads Maker – AI Reels & Story Ads | Reelix',
@@ -29,7 +29,7 @@ PAGES = {  # file: (path, title, description, sitemap priority)
    'Create influencer-style product reviews, unboxings and demos with AI presenters. No creators to hire, labelled for platform rules.', '0.8'),
  'features.html': ('/features', 'Features – How Reelix Makes Product Ads | Reelix',
    'AI product videos and images for DTC, e-commerce and B2B brands. Reelix learns your brand as you use it, from your store, edits and best ads.', '0.7'),
- 'pricing.html': ('/pricing', 'Pricing – Plans from €15/month | Reelix',
+ 'pricing.html': ('/pricing', 'Pricing – Plans from $15/month | Reelix',
    'Simple credit plans for AI product videos and images. Starter, Pro, Business and Enterprise, monthly or yearly with 20% off.', '0.8'),
  'faq.html': ('/faq', 'FAQ – Credits, Plans and AI Videos | Reelix',
    'Answers about Reelix credits, plans, cancelling, AI-generated presenters and using videos in paid ads.', '0.6'),
@@ -82,7 +82,7 @@ ORG = {"@context": "https://schema.org", "@graph": [
   {"@type": "WebSite", "@id": SITE + "/#website", "name": "Reelix", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
   {"@type": "SoftwareApplication", "name": "Reelix", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web",
    "url": SITE + "/", "description": PAGES['index.html'][2],
-   "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "15", "highPrice": "359", "offerCount": "4"}}]}
+   "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "15", "highPrice": "359", "offerCount": "4"}}]}
 
 for fn, (path, title, desc, prio) in PAGES.items():
     p = os.path.join(ROOT, fn)

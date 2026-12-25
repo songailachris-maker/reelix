@@ -32,7 +32,9 @@ module.exports = async (req, res) => {
           product = found.data && found.data[0] || await stripe('POST', 'products', { name: p.name, description: p.description, tax_code: TAX_CODE, metadata: { reelix_id: pid } });
         }
         const def = PLANS[key] || TOPUPS[key];
-        const params = { product: product.id, currency: 'eur', unit_amount: def.amount, lookup_key: key, tax_behavior: 'exclusive', metadata: { credits: def.credits } };
+        // Same number in both currencies: $19 for the US and the rest of the world, €19 in Europe
+        const params = { product: product.id, currency: 'usd', unit_amount: def.amount, lookup_key: key, tax_behavior: 'exclusive',
+          currency_options: { eur: { unit_amount: def.amount, tax_behavior: 'exclusive' } }, metadata: { credits: def.credits } };
         if (PLANS[key]) params.recurring = { interval: def.interval };
         await stripe('POST', 'prices', params);
         log.push(`${key}: created`);

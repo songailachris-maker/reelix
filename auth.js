@@ -6,7 +6,7 @@
 
   const ready = (async () => {
     try {
-      const cfg = await fetch('/api/config').then(r => r.ok ? r.json() : null);
+      const cfg = await (window.REELIX_CFG || fetch('/api/config').then(r => r.ok ? r.json() : null));
       if (!cfg || !cfg.supabaseUrl || !cfg.supabaseKey) return null;
       window.REELIX_PAYMENTS = !!cfg.payments;
       await loadScript(SDK);

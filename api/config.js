@@ -1,10 +1,13 @@
-// Public settings the browser needs to show logins (both values are safe to share).
+// Public settings the browser needs: login keys (safe to share) and the visitor's currency.
+const { currencyFor, country } = require('./_lib/currency');
 module.exports = (req, res) => {
   res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.setHeader('Cache-Control', 'private, no-store'); // currency depends on the visitor's country
   res.end(JSON.stringify({
     supabaseUrl: process.env.SUPABASE_URL || null,
     supabaseKey: process.env.SUPABASE_ANON_KEY || null,
     payments: !!process.env.STRIPE_SECRET_KEY,
+    currency: currencyFor(req),
+    country: country(req) || null,
   }));
 };
