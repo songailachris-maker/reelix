@@ -1,7 +1,7 @@
 // Small Supabase helpers for the server (no extra packages).
 // Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (the secret key, sb_secret_...), SUPABASE_ANON_KEY (the publishable key, sb_publishable_...)
 // New sb_ keys go only in the apikey header (they aren't JWTs); legacy eyJ... keys also work.
-const URL_ = () => (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const URL_ = require('./sburl');
 const KEY = () => process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const configured = () => !!(URL_() && KEY());
 
