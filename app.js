@@ -59,7 +59,7 @@ function setMode(m){
   if(!withText) $('url-inline').hidden=true;
   const ta=$('gen-text');
   if(!ta.dataset.ph) ta.dataset.ph=ta.placeholder;
-  ta.placeholder = m==='image' ? 'Describe what to make with your image, e.g. put this bottle on a sunny beach towel, summer ad style. Add your product link for better results.' : ta.dataset.ph;
+  ta.placeholder = m!=='image' ? ta.dataset.ph : kind==='video' ? 'Describe how your image should come to life, e.g. slow push-in, the serum drips onto a fingertip, soft morning light. Add your product link for better results.' : 'Describe what to make with your image, e.g. put this bottle on a sunny beach towel, summer ad style. Add your product link for better results.';
   err.textContent='';
 }
 tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.mode)));
@@ -182,11 +182,11 @@ if($('gen-preview')){ ['contextmenu','dragstart','copy'].forEach(ev=>$('gen-prev
 $('gen-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const val=(mode==='url'?$('gen-url'):$('gen-text')).value.trim();
-  if(mode==='image' && !upload){ err.textContent='Upload an image to start from.'; return; }
+  if(mode==='image' && !upload){ err.textContent= kind==='video'?'Upload an image to turn into a video.':'Upload an image to start from.'; return; }
   if(!val && mode!=='image'){ err.textContent= mode==='url'?(kind==='video'?'Paste a product page link to generate a video.':'Paste a product page link to generate an image.'):(kind==='video'?'Describe the video you want to generate.':'Describe the image you want to generate.'); return; }
   if(mode==='url'&&!isUrl(val)){ err.textContent='Enter a full link, starting with https://'; return; }
   err.textContent='';
-  $('w-mode').value= kind==='video'?(mode==='url'?'URL to video':'Text to video'):(mode==='url'?'URL to image':mode==='image'?'Image to image':'Text to image');
+  $('w-mode').value= kind==='video'?(mode==='url'?'URL to video':mode==='image'?'Image to video':'Text to video'):(mode==='url'?'URL to image':mode==='image'?'Image to image':'Text to image');
   if(kind==='video'){ $('w-video').value=duration+'s, '+res+', '+Math.ceil(duration*PER_SEC[res])+' credits'; }
   $('w-request').value=val;
   $('w-link').value= mode==='url'?val:extraLink;
