@@ -1,4 +1,5 @@
 // Reelix image generator: POST /api/generate
+// Text to image, Image to image and URL to image.
 // Calls fal.ai (Seedream 4.5, 2K), returns a high-quality on-screen preview, and gives each visitor 1 free image.
 // The full 2K original is never sent to the browser; only a preview up to 1600px.
 //
@@ -64,7 +65,7 @@ async function readBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
   if (typeof req.body === 'string') { try { return JSON.parse(req.body); } catch { return null; } }
   const chunks = []; let size = 0;
-  for await (const ch of req) { size += ch.length; if (size > 20000) return null; chunks.push(ch); }
+  for await (const ch of req) { size += ch.length; if (size > 6_000_000) return null; chunks.push(ch); }
   try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { return null; }
 }
 
@@ -172,12 +173,27 @@ async function productFromUrl(u) {
   return { image, title: decodeEntities(title).slice(0, 120) };
 }
 
+// ---------- uploaded image for "Image to image" ----------
+// Accepts a data URL from the browser, checks it really is an image, strips metadata and re-encodes it.
+async function readUpload(dataUrl) {
+  const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl || ''));
+  if (!m) return null;
+  const buf = Buffer.from(m[2], 'base64');
+  if (buf.length < 100 || buf.length > 4_000_000) return null;
+  try {
+    const out = await sharp(buf, { limitInputPixels: 40_000_000 }).rotate()
+      .resize({ width: 2048, height: 2048, fit: 'inside', withoutEnlargement: true })
+      .flatten({ background: '#ffffff' }).jpeg({ quality: 90 }).toBuffer();
+    return 'data:image/jpeg;base64,' + out.toString('base64');
+  } catch { return null; }
+}
+
 // ---------- fal.ai ----------
-async function falGenerate({ prompt, ratio, imageUrl }) {
-  const endpoint = imageUrl ? 'fal-ai/bytedance/seedream/v4.5/edit' : 'fal-ai/bytedance/seedream/v4.5/text-to-image';
+async function falGenerate({ prompt, ratio, images }) {
+  const endpoint = images.length ? 'fal-ai/bytedance/seedream/v4.5/edit' : 'fal-ai/bytedance/seedream/v4.5/text-to-image';
   const size = SIZES[ratio];
   const body = { prompt, num_images: 1, max_images: 1, sync_mode: true, image_size: size ? { width: size[0], height: size[1] } : 'auto_2K' };
-  if (imageUrl) body.image_urls = [imageUrl];
+  if (images.length) body.image_urls = images;
   const r = await fetch(`${FAL_BASE}/${endpoint}`, {
     method: 'POST', signal: AbortSignal.timeout(55000),
     headers: { Authorization: `Key ${process.env.FAL_KEY}`, 'Content-Type': 'application/json' },
@@ -220,12 +236,17 @@ module.exports = async function handler(req, res) {
 
   const body = await readBody(req);
   if (!body) return fail(res, 400, 'bad_request', 'Something was wrong with the request. Refresh the page and try again.');
-  const mode = body.mode === 'url' ? 'url' : 'text';
+  const mode = ['url', 'image'].includes(body.mode) ? body.mode : 'text';
   const prompt = String(body.prompt || '').trim().slice(0, 1000);
   const link = String(body.link || '').trim().slice(0, 2000);
   const ratio = String(body.ratio || '1:1');
   if (mode === 'text' && prompt.length < 3) return fail(res, 400, 'bad_request', 'Describe the image you want to generate.');
   if (mode === 'url' && !/^https?:\/\//i.test(link)) return fail(res, 400, 'bad_request', 'Enter a full link, starting with https://');
+  let upload = null;
+  if (mode === 'image') {
+    upload = await readUpload(body.image);
+    if (!upload) return fail(res, 400, 'bad_request', 'Upload a JPG, PNG or WebP image to start from.');
+  }
 
   // 1 free image per visitor
   if (freeUsedByCookie(req)) return fail(res, 402, 'free_used', "You've used your free image. Choose a plan to keep creating.");
@@ -246,11 +267,18 @@ module.exports = async function handler(req, res) {
     if (productLink) ({ image: imageUrl, title } = await productFromUrl(productLink));
 
     const style = 'Realistic commercial product photography for a social media ad, natural light, sharp focus. Do not add any text, logos or watermarks.';
-    const fullPrompt = imageUrl
-      ? `Using the product shown in the reference image${title ? ` (${title})` : ''}, create a new advertising image. Scene: ${prompt || 'a clean, bright lifestyle setting that suits the product'}. Keep the product exactly as it looks: same shape, colours, label and proportions. ${style}`
-      : `${prompt}. ${style}`;
-
-    const outUrl = await falGenerate({ prompt: fullPrompt, ratio, imageUrl });
+    let fullPrompt;
+    if (upload) {
+      fullPrompt = `Use the first image as the starting point. ${prompt || 'Turn it into a polished, high-quality advertising image.'}` +
+        (imageUrl ? ` The second image shows the product${title ? ` (${title})` : ''}: keep that product exactly as it looks, with the same shape, colours, label and proportions.` : ' Keep any product in the image exactly as it looks: same shape, colours, label and proportions.') +
+        ` ${style}`;
+    } else if (imageUrl) {
+      fullPrompt = `Using the product shown in the reference image${title ? ` (${title})` : ''}, create a new advertising image. Scene: ${prompt || 'a clean, bright lifestyle setting that suits the product'}. Keep the product exactly as it looks: same shape, colours, label and proportions. ${style}`;
+    } else {
+      fullPrompt = `${prompt}. ${style}`;
+    }
+    const images = [upload, imageUrl].filter(Boolean);
+    const outUrl = await falGenerate({ prompt: fullPrompt, ratio, images });
     const original = await download(outUrl);
     const { data, info } = await preview(original);
 

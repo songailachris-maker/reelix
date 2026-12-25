@@ -1019,3 +1019,16 @@
   .gen-preview{position:relative}
   .gen-preview::after{content:"";position:absolute;inset:0}
   .gen-preview img{pointer-events:none;max-height:640px}
+  /* ---------- Image to image upload ---------- */
+  .upload-field{margin-bottom:10px}
+  .drop{display:flex;align-items:center;gap:14px;padding:16px 18px;border:2px dashed #CFC6FB;border-radius:16px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+  .drop:hover,.drop.over{border-color:var(--blue);background:var(--lilac)}
+  #gen-file:focus-visible + .drop{outline:3px solid var(--blue);outline-offset:2px}
+  .drop strong{display:block;color:var(--ink);font-size:16px}
+  .drop small{display:block;color:#6B6790;font-size:13.5px;margin-top:2px}
+  .drop-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--lilac);color:var(--blue)}
+  .thumb{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:#fff;border:1.5px solid #E2E0EE}
+  .thumb img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+  .thumb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600;font-size:14.5px}
+  @media (max-width:520px){.tab{font-size:13px;padding:11px 4px}.drop{padding:14px}}
+  @media (max-width:520px){.tab{font-size:12.5px;padding:11px 2px;white-space:nowrap}}

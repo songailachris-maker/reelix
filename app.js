@@ -52,13 +52,46 @@ const isUrl=v=>/^https?:\/\/\S+\.\S+/.test(v);
 function setMode(m){
   mode=m;
   tabs.forEach(x=>x.setAttribute('aria-selected',x.dataset.mode===m));
-  document.querySelectorAll('.field').forEach(f=>f.hidden=f.dataset.for!==m);
-  $('add-url').hidden = m!=='text' || !!extraLink;
-  $('url-chip').hidden = m!=='text' || !extraLink;
-  if(m!=='text') $('url-inline').hidden=true;
+  document.querySelectorAll('.field').forEach(f=>f.hidden=!f.dataset.for.split(' ').includes(m));
+  const withText = m==='text' || m==='image';
+  $('add-url').hidden = !withText || !!extraLink;
+  $('url-chip').hidden = !withText || !extraLink;
+  if(!withText) $('url-inline').hidden=true;
+  const ta=$('gen-text');
+  if(!ta.dataset.ph) ta.dataset.ph=ta.placeholder;
+  ta.placeholder = m==='image' ? 'Describe what to make with your image, e.g. put this bottle on a sunny beach towel, summer ad style. Add your product link for better results.' : ta.dataset.ph;
   err.textContent='';
 }
 tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.mode)));
+
+// Image to image: read the upload, shrink it in the browser (max 1536px) and keep it as a JPEG data URL
+let upload='';
+if($('gen-file')){
+  const MAX_MB=10, MAX_SIDE=1536;
+  function clearUpload(){ upload=''; $('gen-file').value=''; $('thumb').hidden=true; $('drop').hidden=false; }
+  function handleFile(file){
+    err.textContent='';
+    if(!file) return;
+    if(!/^image\/(jpeg|png|webp)$/.test(file.type)){ err.textContent='Upload a JPG, PNG or WebP image.'; return; }
+    if(file.size>MAX_MB*1024*1024){ err.textContent='That image is over 10 MB. Try a smaller one.'; return; }
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{
+      const s=Math.min(1, MAX_SIDE/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas'); c.width=Math.round(img.naturalWidth*s); c.height=Math.round(img.naturalHeight*s);
+      const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0,c.width,c.height);
+      upload=c.toDataURL('image/jpeg',0.9); URL.revokeObjectURL(url);
+      $('thumb-img').src=upload; $('thumb-name').textContent=file.name; $('thumb').hidden=false; $('drop').hidden=true;
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(url); err.textContent="Couldn't read that image. Try another file."; };
+    img.src=url;
+  }
+  $('gen-file').addEventListener('change',e=>handleFile(e.target.files[0]));
+  $('thumb-remove').addEventListener('click',clearUpload);
+  const drop=$('drop');
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+}
 
 // Add URL to a text prompt
 $('add-url').addEventListener('click',()=>{ $('url-inline').hidden=false; $('gen-text-url').focus(); });
@@ -149,13 +182,14 @@ if($('gen-preview')){ ['contextmenu','dragstart','copy'].forEach(ev=>$('gen-prev
 $('gen-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const val=(mode==='url'?$('gen-url'):$('gen-text')).value.trim();
-  if(!val){ err.textContent= mode==='url'?(kind==='video'?'Paste a product page link to generate a video.':'Paste a product page link to generate an image.'):(kind==='video'?'Describe the video you want to generate.':'Describe the image you want to generate.'); return; }
+  if(mode==='image' && !upload){ err.textContent='Upload an image to start from.'; return; }
+  if(!val && mode!=='image'){ err.textContent= mode==='url'?(kind==='video'?'Paste a product page link to generate a video.':'Paste a product page link to generate an image.'):(kind==='video'?'Describe the video you want to generate.':'Describe the image you want to generate.'); return; }
   if(mode==='url'&&!isUrl(val)){ err.textContent='Enter a full link, starting with https://'; return; }
   err.textContent='';
-  $('w-mode').value= kind==='video'?(mode==='url'?'URL to video':'Text to video'):(mode==='url'?'URL to image':'Text to image');
+  $('w-mode').value= kind==='video'?(mode==='url'?'URL to video':'Text to video'):(mode==='url'?'URL to image':mode==='image'?'Image to image':'Text to image');
   if(kind==='video'){ $('w-video').value=duration+'s, '+res+', '+Math.ceil(duration*PER_SEC[res])+' credits'; }
   $('w-request').value=val;
-  $('w-link').value= mode==='text'?extraLink:val;
+  $('w-link').value= mode==='url'?val:extraLink;
   $('w-ratio').value=ratio;
 
   // Video isn't live yet: show the waitlist
@@ -169,7 +203,7 @@ $('gen-form').addEventListener('submit',async e=>{
   $('gen-result').scrollIntoView({behavior:'smooth',block:'nearest'});
   try{
     const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'reelix'},
-      body:JSON.stringify({mode, prompt: mode==='url'?'':val, link: mode==='url'?val:extraLink, ratio})});
+      body:JSON.stringify({mode, prompt: mode==='url'?'':val, link: mode==='url'?val:extraLink, ratio, image: mode==='image'?upload:undefined})});
     let data={}; try{ data=await r.json(); }catch{}
     if(r.ok && data.image){
       setResult({title:"Here's your free preview", msg:'Choose a plan to download it in full resolution and keep creating.', image:{src:data.image,w:data.width,h:data.height}, actions:true, waitlist:true});
