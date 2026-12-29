@@ -52,10 +52,18 @@ module.exports = async (req, res) => {
     };
     if (plan) params.subscription_data = { metadata: { user_id: user.id, item } };
     else params.payment_intent_data = { metadata: { user_id: user.id, item } };
-    const session = await stripe('POST', 'checkout/sessions', params);
+    let session;
+    try { session = await stripe('POST', 'checkout/sessions', params); }
+    catch (e) {
+      // If Stripe refuses the currency choice, let Stripe pick the currency itself
+      if (/currency/i.test(String(e.message))) { delete params.currency; session = await stripe('POST', 'checkout/sessions', params); }
+      else throw e;
+    }
     send(res, 200, { url: session.url });
   } catch (e) {
-    console.error(e);
-    send(res, 502, { error: 'stripe', message: "Couldn't open checkout. Try again in a moment." });
+    console.error('checkout failed', e.message);
+    const where = /^supabase/.test(e.message) ? 'database' : 'stripe';
+    const detail = (e.data && e.data.error && e.data.error.message) || (e.data && e.data.message) || String(e.message).slice(0, 200);
+    send(res, 502, { error: where, message: "Couldn't open checkout. Try again in a moment.", detail: `${where}: ${detail}` });
   }
 };
