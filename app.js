@@ -278,7 +278,7 @@ async function startCheckout(item, el){
   if(el) el.textContent=el.dataset.label;
   if(r.ok && r.data.url){ location.href=r.data.url; return; }
   if(r.status===503) show('Subscriptions open soon. <a href="#join">Join the waitlist</a> and we\'ll email you when you can subscribe.');
-  else show((r.data.message||'Something went wrong. Try again in a moment.').replace(/</g,'&lt;'));
+  else show(((r.data.message||'Something went wrong. Try again in a moment.')+(r.data.detail?' ('+r.data.detail+')':'')).replace(/</g,'&lt;'));
 }
 document.querySelectorAll('[data-checkout]').forEach(el=>{
   el.addEventListener('click',e=>{ e.preventDefault(); startCheckout(el.dataset.checkout, el); });
