@@ -74,7 +74,11 @@ async function handle(event) {
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return send(res, 405, { error: 'method' });
   const raw = await readRaw(req);
-  if (!verifyWebhook(raw, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET)) return send(res, 400, { error: 'bad_signature' });
+  const secret = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
+  if (!verifyWebhook(raw, req.headers['stripe-signature'], secret)) {
+    console.error('webhook signature check failed', { bodyLength: raw.length, hasSecret: !!secret, secretStart: secret.slice(0, 6) });
+    return send(res, 400, { error: 'bad_signature', bodyLength: raw.length, hasSecret: !!secret });
+  }
   let event; try { event = JSON.parse(raw); } catch { return send(res, 400, { error: 'bad_json' }); }
   try { await handle(event); send(res, 200, { received: true }); }
   catch (e) { console.error('webhook failed', event.type, e); send(res, 500, { error: 'retry' }); } // Stripe retries on 500
