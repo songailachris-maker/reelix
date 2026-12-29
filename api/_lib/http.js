@@ -11,12 +11,20 @@ async function readJson(req, limit = 20000) {
   for await (const ch of req) { size += ch.length; if (size > limit) return null; chunks.push(ch); }
   try { return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { return null; }
 }
+// Raw request body exactly as sent (needed to check Stripe's signature).
+// Reads the stream first and never touches req.body before that, because Vercel's req.body
+// getter would parse the JSON and use up the stream.
 async function readRaw(req) {
-  if (Buffer.isBuffer(req.body)) return req.body.toString('utf8');
-  if (typeof req.body === 'string') return req.body;
   const chunks = [];
-  for await (const ch of req) chunks.push(ch);
-  return Buffer.concat(chunks).toString('utf8');
+  try {
+    if (!req.readableEnded) for await (const ch of req) chunks.push(typeof ch === 'string' ? Buffer.from(ch) : ch);
+  } catch {}
+  if (chunks.length) return Buffer.concat(chunks).toString('utf8');
+  if (req.rawBody) return Buffer.isBuffer(req.rawBody) ? req.rawBody.toString('utf8') : String(req.rawBody);
+  const b = req.body;
+  if (Buffer.isBuffer(b)) return b.toString('utf8');
+  if (typeof b === 'string') return b;
+  return '';
 }
 function sameOrigin(req) {
   const o = req.headers.origin;
