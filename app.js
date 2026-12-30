@@ -1,3 +1,13 @@
+// Visit counter for the owner dashboard (no cookies, nothing personal stored)
+(function(){
+  try{
+    if(location.pathname.startsWith('/admin') || /^(localhost|127\.)/.test(location.hostname) && !window.REELIX_TRACK_LOCAL) return;
+    const utm=new URLSearchParams(location.search).get('utm_source')||'';
+    const body=JSON.stringify({path:location.pathname, ref:document.referrer, utm});
+    if(navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body],{type:'text/plain'}));
+    else fetch('/api/track',{method:'POST',body,keepalive:true});
+  }catch(e){}
+})();
 // ---------- Currency: euros in Europe, dollars everywhere else ----------
 // Prices in the page are written as <span class="cur">$</span>19; the symbol switches to € for European visitors.
 window.REELIX_CFG = window.REELIX_CFG || fetch('/api/config').then(r => r.ok ? r.json() : null).catch(() => null);

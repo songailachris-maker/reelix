@@ -1103,3 +1103,46 @@
   .menu a.hot span{background:linear-gradient(95deg,#FFB49A 0%,#FF8FCB 50%,#B9A8FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
   .menu a.hot:hover span,.menu a.hot[aria-current="page"] span{background:linear-gradient(95deg,#FFC7B3 0%,#FFA8D8 50%,#CFC2FF 100%);-webkit-background-clip:text;background-clip:text}
   @media (forced-colors:active){.menu a.hot span{color:LinkText;background:none}}
+
+  /* ---------- Owner dashboard ---------- */
+  .dash-wrap{max-width:1120px}
+  .dash-range{display:inline-flex;background:var(--lilac);border-radius:999px;padding:4px;gap:2px}
+  .dash-range button{border:0;background:none;font:inherit;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+  .dash-range button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(21,19,43,.12)}
+  .dash-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .dash-kpi{background:var(--lilac);border-radius:20px;padding:20px 22px}
+  .k-label{font-size:14px;font-weight:600;color:rgba(21,19,43,.6);margin:0}
+  .k-value{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.01em;margin:6px 0 4px;line-height:1.15}
+  .k-sub{font-size:14px;color:rgba(21,19,43,.6);margin:0}
+  .dash-funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .f-step{background:#fff;border:1.5px solid var(--lilac);border-radius:16px;padding:14px 16px}
+  .f-bar{height:6px;border-radius:3px;background:var(--lilac);position:relative;overflow:hidden;margin-bottom:10px}
+  .f-bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:#5B3DF5;border-radius:3px}
+  .f-step p{margin:0;font-size:14px}
+  .f-step strong{font-family:var(--display);font-size:22px;font-weight:800;margin-right:4px}
+  .f-rate{color:rgba(21,19,43,.55);margin-top:2px !important}
+  .dash-charts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .dash-chart{margin:0;background:#fff;border:1.5px solid var(--lilac);border-radius:18px;padding:16px 16px 8px;position:relative}
+  .dash-chart figcaption{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:rgba(21,19,43,.65);margin-bottom:6px}
+  .dash-chart figcaption strong{font-family:var(--display);font-size:20px;color:var(--ink)}
+  .dash-chart svg{width:100%;height:auto;display:block;overflow:visible}
+  .dash-chart .grid line{stroke:rgba(21,19,43,.08);stroke-width:1}
+  .dash-chart text{font-size:11px;fill:rgba(21,19,43,.5);font-family:inherit}
+  .dash-chart .bar path{fill:#5B3DF5}
+  .dash-chart .bar .hit{fill:transparent}
+  .dash-chart .bar:hover path,.dash-chart .bar:focus path{fill:#3F2BD8}
+  .dash-chart .bar:focus{outline:none}
+  .dash-chart .bar:focus .hit{stroke:#5B3DF5;stroke-width:1.5}
+  .dash-tip{position:absolute;top:44px;transform:translateX(-50%);background:#15132B;color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none}
+  .dash-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+  .dash-card{background:#fff;border:1.5px solid var(--lilac);border-radius:18px;padding:18px 20px}
+  .dash-card h3{font-size:16px;margin:0 0 10px}
+  .dash-table{width:100%;border-collapse:collapse;font-size:14px}
+  .dash-table td{padding:8px 0;border-top:1px solid var(--lilac);vertical-align:top;word-break:break-word}
+  .dash-table tr:first-child td{border-top:0}
+  .dash-table td.r{text-align:right;white-space:nowrap;padding-left:12px;font-weight:600}
+  .dash-table small{color:rgba(21,19,43,.55);font-weight:400}
+  .dash-empty{font-size:14px;color:rgba(21,19,43,.55);margin:0}
+  .dash-note{font-size:13px;color:rgba(21,19,43,.55);margin-top:28px;max-width:760px}
+  @media (max-width:900px){.dash-kpis,.dash-cols{grid-template-columns:repeat(2,1fr)}.dash-funnel{grid-template-columns:1fr 1fr}.dash-charts{grid-template-columns:1fr}}
+  @media (max-width:560px){.dash-kpis,.dash-cols{grid-template-columns:1fr}.k-value{font-size:26px}}

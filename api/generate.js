@@ -15,6 +15,7 @@ const sharp = require('sharp');
 const supa = require('./_lib/supa');
 const { IMAGE_COST } = require('./_lib/plans');
 const { productFromUrl, readUpload } = require('./_lib/product');
+const logEvent = require('./_lib/events');
 
 const FAL_BASE = process.env.FAL_BASE_URL || 'https://fal.run';
 const COOKIE = 'rx_free';
@@ -219,6 +220,7 @@ module.exports = async function handler(req, res) {
     const original = await produce({ mode, prompt, link, ratio, upload });
     const { data, info } = await preview(original);
     await redis(['SET', ipKey, '1', 'EX', YEAR]);
+    await logEvent('free_image', { country: String(req.headers['x-vercel-ip-country'] || '').slice(0, 2) });
     return send(res, 200, { image: 'data:image/webp;base64,' + data.toString('base64'), width: info.width, height: info.height, free: true }, { 'Set-Cookie': freeCookie() });
   } catch (e) {
     await redis(['DECR', dayKey]);

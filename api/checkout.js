@@ -1,6 +1,7 @@
 // POST /api/checkout { item: "pro_yearly" | "business_1600_monthly" | "topup300" }
 // Creates a Stripe Checkout page (Managed Payments: Stripe is the seller and handles tax).
 const supa = require('./_lib/supa');
+const logEvent = require('./_lib/events');
 const { stripe, priceByLookup, configured } = require('./_lib/stripe');
 const { PLANS, TOPUPS } = require('./_lib/plans');
 const { send, readJson, sameOrigin, siteUrl } = require('./_lib/http');
@@ -59,6 +60,7 @@ module.exports = async (req, res) => {
       if (/currency/i.test(String(e.message))) { delete params.currency; session = await stripe('POST', 'checkout/sessions', params); }
       else throw e;
     }
+    await logEvent('checkout', { user_id: user.id, path: item });
     send(res, 200, { url: session.url });
   } catch (e) {
     console.error('checkout failed', e.message);
