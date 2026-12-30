@@ -6,6 +6,9 @@
     },
     "api/stripe-webhook.js": {
       "maxDuration": 30
+    },
+    "api/video.js": {
+      "maxDuration": 60
     }
   },
   "crons": [

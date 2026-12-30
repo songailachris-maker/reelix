@@ -34,13 +34,24 @@
       $('portal-btn').hidden = !d.hasBilling; $('portal-btn').textContent = 'Billing history';
       $('choose-plan').hidden = false; $('buy-credits').hidden = true;
     }
-    const list = $('gens'); list.innerHTML = '';
+    const list = $('gens'); list.innerHTML = ''; pending = [];
     $('gens-empty').hidden = d.generations.length > 0;
     d.generations.forEach(g => {
       const li = document.createElement('li');
-      const p = document.createElement('p'); p.className = 'gen-prompt'; p.textContent = g.prompt || (g.mode === 'url' ? 'From a product link' : 'Image');
-      const meta = document.createElement('p'); meta.className = 'gen-meta'; meta.textContent = [fmtDate(g.created_at), g.ratio, g.width ? g.width + '×' + g.height : ''].filter(Boolean).join(', ');
+      const isVideo = g.kind === 'video';
+      const p = document.createElement('p'); p.className = 'gen-prompt';
+      if (isVideo) {
+        const tag = document.createElement('span');
+        const st = g.status || 'done';
+        tag.className = 'vid-tag' + (st === 'failed' ? ' bad' : st === 'done' ? '' : ' wip');
+        tag.textContent = st === 'failed' ? 'Video failed, credits returned' : st === 'done' ? 'Video' : 'Video in progress';
+        p.append(tag);
+        if (st === 'processing' || st === 'saving') pending.push(g.id);
+      }
+      p.append(document.createTextNode(g.prompt || (g.mode === 'url' ? 'From a product link' : isVideo ? 'Video' : 'Image')));
+      const meta = document.createElement('p'); meta.className = 'gen-meta'; meta.textContent = [fmtDate(g.created_at), g.ratio, isVideo && g.duration ? g.duration + 's' : '', g.width ? g.width + '×' + g.height : ''].filter(Boolean).join(', ');
       const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost-dark'; b.textContent = 'Download';
+      if (isVideo && g.status && g.status !== 'done') b.hidden = true;
       b.addEventListener('click', async () => {
         b.disabled = true; b.textContent = 'Preparing…';
         const x = await window.Reelix.api('/api/download?id=' + g.id);
@@ -50,7 +61,23 @@
       const txt = document.createElement('div'); txt.append(p, meta);
       li.append(txt, b); list.append(li);
     });
+    if (pending.length) watch();
     return d;
+  }
+  // Videos still being made: check on them, then refresh the list when one finishes
+  let pending = [], watching = false;
+  async function watch() {
+    if (watching) return; watching = true;
+    while (pending.length) {
+      await new Promise(r => setTimeout(r, 8000));
+      let changed = false;
+      for (const id of pending) {
+        const x = await window.Reelix.api('/api/video?id=' + id);
+        if (x.ok && (x.data.status === 'done' || x.data.status === 'failed')) changed = true;
+      }
+      if (changed) { watching = false; await load(); return; }
+    }
+    watching = false;
   }
 
   $('portal-btn').addEventListener('click', async () => {

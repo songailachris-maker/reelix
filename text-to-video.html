@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Text to Video Generator for Product Ads – Reelix</title>
-<meta name="description" content="Describe a scene or paste a product link and get a UGC-style video ad in minutes. 9:16, 16:9, 1:1 and 4:5, from 5 to 30 seconds.">
+<meta name="description" content="Describe a scene or paste a product link and get a UGC-style video ad in minutes. 9:16, 16:9, 1:1 and 3:4, from 5 to 30 seconds.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reelix">
 <meta property="og:title" content="AI Text to Video Generator for Product Ads – Reelix">
-<meta property="og:description" content="Describe a scene or paste a product link and get a UGC-style video ad in minutes. 9:16, 16:9, 1:1 and 4:5, from 5 to 30 seconds.">
+<meta property="og:description" content="Describe a scene or paste a product link and get a UGC-style video ad in minutes. 9:16, 16:9, 1:1 and 3:4, from 5 to 30 seconds.">
 <meta property="og:image" content="https://www.getreelix.ai/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Courier+Prime:wght@700&family=Pacifico&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
 
 
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is text to video?", "acceptedAnswer": {"@type": "Answer", "text": "You describe a scene, and Reelix generates a short video to match. Add your product link for better results."}}, {"@type": "Question", "name": "How long can videos be?", "acceptedAnswer": {"@type": "Answer", "text": "5, 10, 15 or 30 seconds. Longer talking-presenter videos are planned for the Business plan."}}, {"@type": "Question", "name": "Which formats can I make?", "acceptedAnswer": {"@type": "Answer", "text": "9:16 for TikTok, Reels and Shorts, 16:9 for YouTube, plus 1:1 and 4:5 for feeds."}}, {"@type": "Question", "name": "Are the people real?", "acceptedAnswer": {"@type": "Answer", "text": "No. Presenters and voices are AI-generated. Label AI content where TikTok, Meta and YouTube ask you to."}}, {"@type": "Question", "name": "How many credits does a video use?", "acceptedAnswer": {"@type": "Answer", "text": "2.5 credits per second at 720p and 5 per second at 1080p. A 5-second 720p video uses 13 credits."}}, {"@type": "Question", "name": "When can I start making videos?", "acceptedAnswer": {"@type": "Answer", "text": "Video generation is opening soon. Join the waitlist to get early access first."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is text to video?", "acceptedAnswer": {"@type": "Answer", "text": "You describe a scene, and Reelix generates a short video to match. Add your product link for better results."}}, {"@type": "Question", "name": "How long can videos be?", "acceptedAnswer": {"@type": "Answer", "text": "5, 10 or 15 seconds on every quality, and 30 seconds on Standard, Full HD and Ultra."}}, {"@type": "Question", "name": "Which formats can I make?", "acceptedAnswer": {"@type": "Answer", "text": "9:16 for TikTok, Reels and Shorts, 16:9 for YouTube, plus 1:1 and 3:4 for feeds."}}, {"@type": "Question", "name": "Are the people real?", "acceptedAnswer": {"@type": "Answer", "text": "No. Presenters and voices are AI-generated. Label AI content where TikTok, Meta and YouTube ask you to."}}, {"@type": "Question", "name": "How many credits does a video use?", "acceptedAnswer": {"@type": "Answer", "text": "Per second: 2.5 credits for Standard 720p, 5 for Full HD 1080p, 6 for Premium and 10 for Ultra. A 5-second Standard video uses 13 credits. You see the cost before you generate."}}, {"@type": "Question", "name": "Which plans include video?", "acceptedAnswer": {"@type": "Answer", "text": "Every plan. Starter gets Standard 720p, Pro adds Premium, Business adds Full HD 1080p, and Business 3,200 adds Ultra."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Reelix", "item": "https://www.getreelix.ai/"}, {"@type": "ListItem", "position": 2, "name": "AI Text to Video Generator for Product Ads", "item": "https://www.getreelix.ai/text-to-video"}]}</script>
 </head>
 <body>
@@ -125,7 +125,7 @@
                 </button>
                 <div class="ratio-pop" id="ratio-pop" hidden>
                   <p class="ratio-title">Aspect ratio</p>
-                  <div class="ratio-grid" role="listbox" aria-label="Aspect ratio" data-ratios="9:16,16:9,1:1,4:5"></div>
+                  <div class="ratio-grid" role="listbox" aria-label="Aspect ratio" data-ratios="9:16,16:9,1:1,3:4"></div>
                 </div>
               </div>
 
@@ -142,13 +142,15 @@
                     </div>
                   </div>
                 </div>
-                <div class="ratio-wrap dd" data-dd="res">
-                  <button type="button" class="pill dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Quality"><span class="dd-label">720p</span><span class="caret" aria-hidden="true"></span></button>
-                  <div class="ratio-pop dd-pop" hidden>
+                <div class="ratio-wrap dd" data-dd="model">
+                  <button type="button" class="pill dd-btn" aria-haspopup="true" aria-expanded="false" aria-label="Quality"><span class="dd-label">Standard</span><span class="caret" aria-hidden="true"></span></button>
+                  <div class="ratio-pop dd-pop dd-wide" hidden>
                     <p class="ratio-title">Quality</p>
-                    <div class="ratio-grid dd-grid" role="listbox" aria-label="Quality">
-                      <button type="button" class="ratio-opt" role="option" aria-selected="true" data-v="720p">720p<small>HD</small></button>
-                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="1080p">1080p<small>Full HD · Business</small></button>
+                    <div class="ratio-grid dd-grid dd-list" role="listbox" aria-label="Quality">
+                      <button type="button" class="ratio-opt" role="option" aria-selected="true" data-v="standard" data-label="Standard">Standard<small>720p · all plans</small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="fullhd" data-label="Full HD">Full HD<small>1080p · Business</small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="premium" data-label="Premium">Premium<small>Most lifelike · Pro and Business</small></button>
+                      <button type="button" class="ratio-opt" role="option" aria-selected="false" data-v="ultra" data-label="Ultra">Ultra<small>Best motion and sound · Business 3,200</small></button>
                     </div>
                   </div>
                 </div>
@@ -156,20 +158,23 @@
               <button class="btn gen-btn" type="submit" id="gen-btn">Generate video</button>
             </div>
           </div>
-          <p class="cost-note">This video uses <strong id="cost-val">13 credits</strong>. 1080p needs the Business plan.</p>
+          <p class="cost-note">This video uses <strong id="cost-val">13 credits</strong>. <span id="cost-extra">Videos come with every plan.</span></p>
           <p class="gen-error" id="gen-error" role="alert"></p>
         </form>
 
         <!-- shown after Generate, until the AI is connected -->
         <div class="gen-result" id="gen-result" hidden>
           <div class="gen-progress" aria-hidden="true"><span></span></div>
-          <p class="gen-result-title" id="gen-title" role="status">Video generation opens soon</p>
-          <p class="gen-result-text" id="gen-msg">Reelix is in early access. Leave your email and we'll let you know when you can create this.</p>
+          <p class="gen-result-title" id="gen-title" role="status">Creating your video…</p>
+          <p class="gen-result-text" id="gen-msg"></p>
           <figure class="gen-preview" id="gen-preview" hidden>
             <img id="gen-img" alt="Your generated image preview" draggable="false">
           </figure>
+          <figure class="gen-video" id="gen-video" hidden>
+            <video id="gen-video-el" controls playsinline preload="metadata"></video>
+          </figure>
           <div class="gen-actions" id="gen-actions" hidden>
-            <a class="btn" href="/pricing">See plans</a>
+            <a class="btn" href="/pricing" id="gen-plans-btn">See plans</a>
             <span class="gen-actions-note">Plans open soon. Join the waitlist to get the full-quality version first.</span>
           </div>
           <form class="form gen-wait" id="gen-wait" data-waitlist>
@@ -266,7 +271,7 @@
 
   <section class="block pillars-sec">
     <div class="wrap">
-      <div class="pillars"><div class="pillar"><svg class="pi" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9"/><path d="M15 25h10M16 29h8M20 11a7 7 0 0 0-4 12.7V25h8v-1.3A7 7 0 0 0 20 11z"/></svg><p><strong>Real-looking people, no casting.</strong> Reelix creates presenters who review, unbox and demo your product, so you never chase creators.</p></div><div class="pillar"><svg class="pi" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9"/><rect x="14" y="10" width="12" height="20" rx="3"/><path d="M18 26h4"/></svg><p><strong>Every placement, covered.</strong> 9:16, 16:9, 1:1 and 4:5, from 5 to 30 seconds, in 720p or Full HD.</p></div><div class="pillar"><svg class="pi" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9"/><path d="M11 20l17-8-6 17-3-7z"/></svg><p><strong>Built for testing.</strong> Change the hook, scene or presenter and generate again. New versions in minutes, not weeks.</p></div></div>
+      <div class="pillars"><div class="pillar"><svg class="pi" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9"/><path d="M15 25h10M16 29h8M20 11a7 7 0 0 0-4 12.7V25h8v-1.3A7 7 0 0 0 20 11z"/></svg><p><strong>Real-looking people, no casting.</strong> Reelix creates presenters who review, unbox and demo your product, so you never chase creators.</p></div><div class="pillar"><svg class="pi" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9"/><rect x="14" y="10" width="12" height="20" rx="3"/><path d="M18 26h4"/></svg><p><strong>Every placement, covered.</strong> 9:16, 16:9, 1:1 and 3:4, from 5 to 30 seconds, in 720p or Full HD.</p></div><div class="pillar"><svg class="pi" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9"/><path d="M11 20l17-8-6 17-3-7z"/></svg><p><strong>Built for testing.</strong> Change the hook, scene or presenter and generate again. New versions in minutes, not weeks.</p></div></div>
       <div class="numbers"><div class="num"><p class="num-pre">Up to</p><p class="num-big">98%</p><p class="num-txt">lower cost per video than hiring a UGC creator</p></div><div class="num"><p class="num-pre">&nbsp;</p><p class="num-big num-wide">5–30s</p><p class="num-txt">videos for TikTok, Reels and Shorts</p></div><div class="num"><p class="num-pre">&nbsp;</p><p class="num-big">4</p><p class="num-txt">video formats, from 9:16 to 16:9</p></div><div class="num"><p class="num-pre">&nbsp;</p><p class="num-big">0</p><p class="num-txt">creators to brief</p></div></div>
       <p class="num-note">Video cost: a 5-second 720p video (13 credits) on the Pro plan, about <span class="cur">$</span>1.80, vs a $154 average UGC creator collaboration (Collabstr 2026).</p>
     </div>
@@ -326,7 +331,7 @@
   <section class="block uc-faq">
     <div class="wrap">
       <h2>Questions</h2>
-      <div class="faq"><details><summary>What is text to video?</summary><p>You describe a scene, and Reelix generates a short video to match. Add your product link for better results.</p></details><details><summary>How long can videos be?</summary><p>5, 10, 15 or 30 seconds. Longer talking-presenter videos are planned for the Business plan.</p></details><details><summary>Which formats can I make?</summary><p>9:16 for TikTok, Reels and Shorts, 16:9 for YouTube, plus 1:1 and 4:5 for feeds.</p></details><details><summary>Are the people real?</summary><p>No. Presenters and voices are AI-generated. Label AI content where TikTok, Meta and YouTube ask you to.</p></details><details><summary>How many credits does a video use?</summary><p>2.5 credits per second at 720p and 5 per second at 1080p. A 5-second 720p video uses 13 credits.</p></details><details><summary>When can I start making videos?</summary><p>Video generation is opening soon. Join the waitlist to get early access first.</p></details></div>
+      <div class="faq"><details><summary>What is text to video?</summary><p>You describe a scene, and Reelix generates a short video to match. Add your product link for better results.</p></details><details><summary>How long can videos be?</summary><p>5, 10 or 15 seconds on every quality, and 30 seconds on Standard, Full HD and Ultra.</p></details><details><summary>Which formats can I make?</summary><p>9:16 for TikTok, Reels and Shorts, 16:9 for YouTube, plus 1:1 and 3:4 for feeds.</p></details><details><summary>Are the people real?</summary><p>No. Presenters and voices are AI-generated. Label AI content where TikTok, Meta and YouTube ask you to.</p></details><details><summary>How many credits does a video use?</summary><p>Per second: 2.5 credits for Standard 720p, 5 for Full HD 1080p, 6 for Premium and 10 for Ultra. A 5-second Standard video uses 13 credits. You see the cost before you generate.</p></details><details><summary>Which plans include video?</summary><p>Every plan. Starter gets Standard 720p, Pro adds Premium, Business adds Full HD 1080p, and Business 3,200 adds Ultra.</p></details></div>
     </div>
   </section>
 
@@ -341,14 +346,8 @@
   <section class="block final" id="join">
     <div class="wrap">
       <h2><span class="cap">Try your first image free</span></h2>
-      <p class="intro">Make one free image now, <a href="/#generator">right on the home page</a>. Want videos too? Join the waitlist and we'll invite you as soon as plans open.</p>
-      <form class="form" data-waitlist>
-        <label for="email2" style="position:absolute;left:-9999px">Email</label>
-        <input id="email2" type="email" name="email" placeholder="you@yourstore.com" required autocomplete="email">
-        <button class="btn" type="submit">Join the waitlist</button>
-      </form>
-      <p class="form-note" aria-live="polite"></p>
-      <p class="consent">By joining, you agree to our <a href="/privacy">Privacy Policy</a>.</p>
+      <p class="intro">Make one free image now, <a href="/#generator">right on the home page</a>. Videos come with every plan, from <span class="cur">$</span>15 a month.</p>
+      <div class="final-btns"><a class="btn" href="/pricing">See plans</a><a class="btn ghost-light" href="/#generator">Make a free image</a></div>
     </div>
   </section>
 

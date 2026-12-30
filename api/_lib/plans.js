@@ -19,4 +19,27 @@ const TOPUPS = {
 // Stripe tax code: AI as a service, cloud based, business use (eligible for Managed Payments)
 const TAX_CODE = 'txcd_10105002';
 const IMAGE_COST = 1; // credits per standard image
-module.exports = { PLANS, TOPUPS, TAX_CODE, IMAGE_COST };
+
+// Video models. perSec = credits per second of video. Cost = ceil(seconds x perSec).
+// fal cost per second (Dec 2026): Wan 3.0 $0.10 (720p) / $0.20 (1080p), Seedance 2.0 $0.30, Seedance 2.5 $0.47 (720p).
+const VIDEO_MODELS = {
+  standard: { name: 'Standard 720p', model: 'Wan 3.0', perSec: 2.5, resolution: '720p', durations: [5, 10, 15, 30],
+              t2v: 'alibaba/wan-3.0/text-to-video', i2v: 'alibaba/wan-3.0/image-to-video', family: 'wan' },
+  fullhd:   { name: 'Full HD 1080p', model: 'Wan 3.0', perSec: 5, resolution: '1080p', durations: [5, 10, 15, 30],
+              t2v: 'alibaba/wan-3.0/text-to-video', i2v: 'alibaba/wan-3.0/image-to-video', family: 'wan' },
+  premium:  { name: 'Premium 720p', model: 'Seedance 2.0', perSec: 6, resolution: '720p', durations: [5, 10, 15],
+              t2v: 'bytedance/seedance-2.0/text-to-video', i2v: 'bytedance/seedance-2.0/image-to-video', family: 'seedance' },
+  ultra:    { name: 'Ultra 720p', model: 'Seedance 2.5', perSec: 10, resolution: '720p', durations: [5, 10, 15, 30],
+              t2v: 'bytedance/seedance-2.5/text-to-video', i2v: 'bytedance/seedance-2.5/image-to-video', family: 'seedance' },
+};
+// Which video models each plan can use (by the start of the plan key)
+function videoAccess(planKey) {
+  const k = String(planKey || '');
+  if (k.startsWith('business_3200')) return ['standard', 'fullhd', 'premium', 'ultra'];
+  if (k.startsWith('business_')) return ['standard', 'fullhd', 'premium'];
+  if (k.startsWith('pro_')) return ['standard', 'premium'];
+  if (k.startsWith('starter_')) return ['standard'];
+  return [];
+}
+const videoCost = (model, seconds) => Math.ceil(seconds * VIDEO_MODELS[model].perSec);
+module.exports = { PLANS, TOPUPS, TAX_CODE, IMAGE_COST, VIDEO_MODELS, videoAccess, videoCost };

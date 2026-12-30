@@ -1078,3 +1078,23 @@
   .acct .btn:not(.ghost-dark),.gen-dl{background:var(--blue);color:#fff}
   .acct .btn:not(.ghost-dark):hover,.gen-dl:hover{background:var(--blue-deep)}
   .acct h2.acct-h2{font-size:28px;letter-spacing:-0.01em}
+
+  /* ---------- Final call to action: buttons ---------- */
+  .final-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .final .btn.ghost-light{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+  .final .btn.ghost-light:hover{background:rgba(255,255,255,.12)}
+
+  /* ---------- Video generator ---------- */
+  .dd-wide{min-width:280px}
+  .dd-list{grid-template-columns:1fr !important}
+  .dd-list .ratio-opt{flex-direction:column;align-items:flex-start;text-align:left;padding:9px 12px;gap:2px}
+  .dd-list .ratio-opt small{align-self:flex-start;text-align:left;margin:0}
+  .ratio-opt.locked{opacity:.55}
+  .ratio-opt.locked small::after{content:" · upgrade"}
+  .ratio-opt[disabled]{opacity:.35;cursor:not-allowed}
+  .gen-video{margin:16px 0 0;border-radius:16px;overflow:hidden;background:#0D0A3A;display:flex;justify-content:center}
+  .gen-video video{display:block;max-width:100%;max-height:640px;width:auto;height:auto}
+  .gen-steps{font-size:14px;color:rgba(21,19,43,.6);margin-top:6px}
+  .gens li .vid-tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--lilac);color:var(--blue-deep);margin-right:6px;vertical-align:1px}
+  .gens li .vid-tag.wip{background:#FFF4C2;color:#6B5600}
+  .gens li .vid-tag.bad{background:#FDE7E7;color:#9B1C1C}

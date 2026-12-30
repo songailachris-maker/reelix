@@ -135,3 +135,28 @@ revoke all on function public.grant_due_yearly_credits() from public, anon, auth
 
 -- 10. Private storage for full-resolution images
 insert into storage.buckets (id, name, public) values ('generations', 'generations', false) on conflict (id) do nothing;
+
+-- 11. Let the website's server (secret key = service_role) use the tables and functions.
+--     Newer Supabase projects don't grant this automatically. Browsers (anon) get nothing.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.profiles, public.credit_events, public.generations to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant execute on function public.spend_credits(uuid, int, text, text) to service_role;
+grant execute on function public.refund_credits(uuid, int, text) to service_role;
+grant execute on function public.grant_plan_credits(uuid, int, text) to service_role;
+grant execute on function public.add_topup_credits(uuid, int, text) to service_role;
+grant execute on function public.grant_due_yearly_credits() to service_role;
+revoke all on public.profiles, public.credit_events, public.generations from anon, authenticated;
+
+-- 12. Video generation (same as video-setup.sql)
+alter table public.generations add column if not exists status text;            -- processing, saving, done, failed (empty for images)
+alter table public.generations add column if not exists model text;             -- standard, fullhd, premium, ultra
+alter table public.generations add column if not exists duration int;           -- seconds
+alter table public.generations add column if not exists fal_status_url text;
+alter table public.generations add column if not exists fal_response_url text;
+alter table public.generations add column if not exists external_url text;      -- fallback link if the copy to storage failed
+alter table public.generations add column if not exists error text;
+alter table public.generations add column if not exists claimed_at timestamptz;
+alter table public.generations add column if not exists updated_at timestamptz;
+create index if not exists generations_processing_idx on public.generations(status) where status in ('processing','saving');
+grant select, insert, update, delete on public.generations to service_role;

@@ -118,16 +118,43 @@ function saveLink(){
   $('url-chip-text').textContent=v.replace(/^https?:\/\/(www\.)?/,'');
   $('url-inline').hidden=true; $('add-url').hidden=true; $('url-chip').hidden=false;
 }
-// Video options: duration + resolution, with credit cost
-let duration=5, res='720p';
-const PER_SEC={'720p':2.5,'1080p':5};
+// Video options: length + quality, with credit cost
+let duration=5, vmodel='standard', vAllowed=null, vCredits=null, vLogged=false;
+const PER_SEC={standard:2.5, fullhd:5, premium:6, ultra:10};
+const MAX_SEC={standard:30, fullhd:30, premium:15, ultra:30};
+const NEEDS={fullhd:'the Business plan', premium:'the Pro or Business plan', ultra:'Business 3,200'};
+const vcost=(m,d)=>Math.ceil(d*PER_SEC[m]);
 function updateCost(){
   if(kind!=='video') return;
-  const c=Math.ceil(duration*PER_SEC[res]);
+  const c=vcost(vmodel,duration);
   $('cost-val').textContent=c+' credits';
-  document.querySelectorAll('[data-cost]').forEach(el=>el.textContent=Math.ceil(+el.dataset.cost*PER_SEC[res])+' credits');
+  document.querySelectorAll('[data-cost]').forEach(el=>{
+    const d=+el.dataset.cost, ok=d<=MAX_SEC[vmodel], b=el.closest('.ratio-opt');
+    el.textContent= ok ? vcost(vmodel,d)+' credits' : 'Not on this quality';
+    b.disabled=!ok;
+  });
+  document.querySelectorAll('[data-dd="model"] .ratio-opt').forEach(o=>o.classList.toggle('locked', !!vAllowed && !vAllowed.includes(o.dataset.v)));
+  const extra=$('cost-extra');
+  if(extra){
+    if(!vLogged) extra.textContent='Videos come with every plan. Log in to start.';
+    else if(!vAllowed || !vAllowed.length) extra.textContent='Videos come with every plan. Choose a plan to start.';
+    else if(!vAllowed.includes(vmodel)) extra.textContent='This quality needs '+NEEDS[vmodel]+'.';
+    else extra.textContent= vCredits!=null ? 'You have '+vCredits.toLocaleString('en-US')+' credits.' : '';
+  }
   $('gen-btn').textContent='Generate video';
 }
+// Know the visitor's plan, so the picker can show what's included
+// (auth.js loads after this file, so wait for the page to finish loading)
+if(kind==='video') window.addEventListener('load',()=>{
+  if(!window.Reelix) return;
+  window.Reelix.token().then(async t=>{
+    if(!t){ updateCost(); return; }
+    vLogged=true;
+    const r=await window.Reelix.api('/api/me');
+    if(r.ok){ vAllowed=r.data.videoModels||[]; vCredits=r.data.credits; }
+    updateCost();
+  }).catch(()=>{});
+});
 // Length and quality dropdowns (same look as the aspect ratio picker)
 const dds=[...document.querySelectorAll('.dd')];
 function closeDd(dd){ dd.querySelector('.dd-pop').hidden=true; dd.querySelector('.dd-btn').setAttribute('aria-expanded','false'); }
@@ -142,8 +169,11 @@ dds.forEach(dd=>{
   });
   pop.querySelectorAll('.ratio-opt').forEach(o=>o.addEventListener('click',()=>{
     pop.querySelectorAll('.ratio-opt').forEach(x=>x.setAttribute('aria-selected',x===o));
-    dd.querySelector('.dd-label').textContent=o.firstChild.textContent;
-    if(dd.dataset.dd==='duration') duration=+o.dataset.v; else res=o.dataset.v;
+    dd.querySelector('.dd-label').textContent=o.dataset.label||o.firstChild.textContent;
+    if(dd.dataset.dd==='duration') duration=+o.dataset.v;
+    else { vmodel=o.dataset.v;
+      if(duration>MAX_SEC[vmodel]){ duration=MAX_SEC[vmodel]; const dsel=document.querySelector('[data-dd="duration"]');
+        dsel.querySelectorAll('.ratio-opt').forEach(x=>x.setAttribute('aria-selected',+x.dataset.v===duration)); dsel.querySelector('.dd-label').textContent=duration+'s'; } }
     updateCost(); closeDd(dd); btn.focus();
   }));
 });
@@ -182,17 +212,22 @@ function showResult(state){
   r.classList.toggle('loading',state==='loading');
   r.hidden=false;
 }
-function setResult({title,msg,image,actions,waitlist,download,plans}){
+function setResult({title,msg,image,video,actions,waitlist,download,plans,login,dlLabel}){
   $('gen-title').textContent=title; $('gen-msg').textContent=msg||'';
   let dl=$('gen-download');
-  if(!dl){ dl=document.createElement('button'); dl.type='button'; dl.className='btn gen-dl'; dl.id='gen-download'; dl.textContent='Download full resolution'; $('gen-preview').after(dl);
-    dl.addEventListener('click',async()=>{ const id=dl.dataset.id; dl.disabled=true; dl.textContent='Preparing…';
+  if(!dl){ dl=document.createElement('button'); dl.type='button'; dl.className='btn gen-dl'; dl.id='gen-download'; dl.textContent='Download full resolution'; ($('gen-video')||$('gen-preview')).after(dl);
+    dl.addEventListener('click',async()=>{ const id=dl.dataset.id; dl.dataset.label=dl.textContent; dl.disabled=true; dl.textContent='Preparing…';
       const r=await window.Reelix.api('/api/download?id='+encodeURIComponent(id));
-      dl.disabled=false; dl.textContent='Download full resolution';
+      dl.disabled=false; dl.textContent=dl.dataset.label||'Download full resolution';
       if(r.ok && r.data.url) location.href=r.data.url; else $('gen-msg').textContent=r.data.message||"Couldn't prepare the download. Try again."; }); }
   dl.hidden=!download; if(download) dl.dataset.id=download;
+  dl.textContent = dlLabel || 'Download full resolution';
+  if($('gen-video')){ const v=$('gen-video-el'); $('gen-video').hidden=!video; if(video){ if(v.src!==video) v.src=video; } else { v.removeAttribute('src'); v.load(); } }
+  let lg=$('gen-login');
+  if(!lg && $('gen-actions')){ lg=document.createElement('a'); lg.className='btn ghost-dark'; lg.id='gen-login'; lg.textContent='Log in'; lg.href='/login?next='+encodeURIComponent(location.pathname+'#generator'); $('gen-plans-btn') ? $('gen-plans-btn').after(lg) : $('gen-actions').prepend(lg); }
+  if(lg) lg.hidden=!login;
   const note=document.querySelector('#gen-actions .gen-actions-note');
-  if(note) note.textContent = plans ? 'Top up credits or upgrade your plan on the pricing page.' : (window.REELIX_PAYMENTS ? 'Subscribe to download in full resolution and keep creating.' : 'Plans open soon. Join the waitlist to get the full-quality version first.');
+  if(note) note.textContent = kind==='video' ? (login ? 'Videos come with every plan, from '+money('$15')+' a month.' : plans ? 'Top up credits or upgrade your plan on the pricing page.' : '') : plans ? 'Top up credits or upgrade your plan on the pricing page.' : (window.REELIX_PAYMENTS ? 'Subscribe to download in full resolution and keep creating.' : 'Plans open soon. Join the waitlist to get the full-quality version first.');
   $('gen-msg').hidden=!msg;
   $('gen-preview').hidden=!image;
   if(image){ $('gen-img').src=image.src; $('gen-img').width=image.w; $('gen-img').height=image.h; }
@@ -203,6 +238,50 @@ function setResult({title,msg,image,actions,waitlist,download,plans}){
 const OPENS_SOON={title: kind==='video'?'Video generation opens soon':'Generation opens soon', msg:"Reelix is in early access. Leave your email and we'll let you know when you can create this.", waitlist:true};
 if($('gen-preview')){ ['contextmenu','dragstart','copy'].forEach(ev=>$('gen-preview').addEventListener(ev,e=>e.preventDefault())); }
 
+// Videos: start on the server, then check every few seconds until it's ready (1 to 5 minutes)
+let polling=null;
+async function makeVideo(val){
+  const btn=$('gen-btn');
+  if(!vLogged){ setResult({title:'Log in to make videos', msg:'Videos come with every plan. Log in, or choose a plan to get started.', actions:true, login:true}); showResult(); $('gen-result').scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
+  if(polling){ clearTimeout(polling); polling=null; }
+  btn.disabled=true; btn.textContent='Starting…';
+  setResult({title:'Starting your video…', msg:'Checking your product and preparing the scene.'});
+  showResult('loading'); $('gen-result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  const r=await window.Reelix.api('/api/video',{method:'POST', headers:{'X-Requested-With':'reelix'},
+    body:{mode, prompt: mode==='url'?'':val, link: mode==='url'?val:extraLink, ratio, duration, model:vmodel, image: mode==='image'?upload:undefined}}).catch(()=>({ok:false,status:0,data:{}}));
+  btn.disabled=false; btn.textContent='Generate video';
+  const d=r.data||{};
+  if(!r.ok){
+    if(r.status===401){ vLogged=false; setResult({title:'Log in to make videos', msg:d.message, actions:true, login:true}); }
+    else if(d.error==='needs_plan'||d.error==='needs_upgrade'){ setResult({title: d.error==='needs_plan'?'Choose a plan to make videos':'Upgrade for this quality', msg:d.message, actions:true, plans:true}); }
+    else if(d.error==='no_credits'){ setResult({title:'Not enough credits', msg:d.message, actions:true, plans:true}); }
+    else setResult({title:"Couldn't start the video", msg:d.message||'Something went wrong. Try again in a moment.'});
+    showResult(); return;
+  }
+  if(typeof d.credits==='number'){ vCredits=d.credits; updateCost(); }
+  const started=Date.now();
+  const tick=async()=>{
+    const secs=Math.round((Date.now()-started)/1000);
+    const x=await window.Reelix.api('/api/video?id='+d.id).catch(()=>({ok:false,data:{}}));
+    const s=x.data||{};
+    if(x.ok && s.status==='done'){
+      setResult({title:'Your video is ready', msg:'Saved to your account. '+(vCredits!=null?vCredits.toLocaleString('en-US')+' credits left.':''), video:s.url, download:d.id, dlLabel:'Download video'});
+      showResult(); polling=null; return;
+    }
+    if(x.ok && s.status==='failed'){
+      setResult({title:"Couldn't create the video", msg:s.message});
+      showResult(); polling=null;
+      const m=await window.Reelix.api('/api/me'); if(m.ok){ vCredits=m.data.credits; updateCost(); }
+      return;
+    }
+    const mins=Math.floor(secs/60), rest=secs%60;
+    setResult({title:'Creating your video…', msg:`Videos take 1 to 5 minutes. You can leave this page: it will be saved to your account. (${mins?mins+' min ':''}${rest}s)`});
+    showResult('loading');
+    polling=setTimeout(tick, secs<60?5000:8000);
+  };
+  polling=setTimeout(tick, 4000);
+}
+
 $('gen-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const val=(mode==='url'?$('gen-url'):$('gen-text')).value.trim();
@@ -211,13 +290,12 @@ $('gen-form').addEventListener('submit',async e=>{
   if(mode==='url'&&!isUrl(val)){ err.textContent='Enter a full link, starting with https://'; return; }
   err.textContent='';
   $('w-mode').value= kind==='video'?(mode==='url'?'URL to video':mode==='image'?'Image to video':'Text to video'):(mode==='url'?'URL to image':mode==='image'?'Image to image':'Text to image');
-  if(kind==='video'){ $('w-video').value=duration+'s, '+res+', '+Math.ceil(duration*PER_SEC[res])+' credits'; }
+  if(kind==='video'){ $('w-video').value=duration+'s, '+vmodel+', '+vcost(vmodel,duration)+' credits'; }
   $('w-request').value=val;
   $('w-link').value= mode==='url'?val:extraLink;
   $('w-ratio').value=ratio;
 
-  // Video isn't live yet: show the waitlist
-  if(kind==='video'){ setResult(OPENS_SOON); showResult(); $('email0').focus({preventScroll:true}); return; }
+  if(kind==='video'){ return makeVideo(val); }
 
   // Images: generate for real
   const btn=$('gen-btn'), label=btn.textContent;
@@ -293,7 +371,7 @@ if (document.getElementById('biz-tier')) {
 let period='yearly';
 const BIZ=[ {c:800,m:99,y:79}, {c:1600,m:189,y:149}, {c:3200,m:359,y:289} ];
 const fmt=n=>n.toLocaleString('en-US');
-const DIV=[1,2,4,13,25,30]; // credits per item, same order as chart rows
+const DIV=[1,2,4,13,25,30,50]; // credits per item, same order as chart rows
 function updateBusiness(){
   const t=BIZ[+document.getElementById('biz-tier').value], k= period==='monthly'?'m':'y';
   document.getElementById('biz-price').textContent=money('$'+t[k]);
@@ -304,7 +382,9 @@ function updateBusiness(){
   document.querySelectorAll('.tier-labels span').forEach(sp=>sp.classList.toggle('on',+sp.dataset.i===+document.getElementById('biz-tier').value));
   const btn=document.getElementById('biz-btn'); btn.dataset.checkout='business_'+t.c+'_'+period; applyCheckout(btn);
   document.querySelector('#chart-table thead .p-business span').textContent=fmt(t.c)+' credits';
-  document.querySelectorAll('#chart-table tbody tr').forEach((tr,i)=>{ const td=tr.querySelector('.p-business'); if(td.textContent!=='—') td.textContent=fmt(Math.floor(t.c/DIV[i])); });
+  document.querySelectorAll('#chart-table tbody tr').forEach((tr,i)=>{ const td=tr.querySelector('.p-business');
+    if(tr.dataset.only) td.textContent= t.c===+tr.dataset.only ? fmt(Math.floor(t.c/DIV[i])) : '3,200 only';
+    else if(td.textContent!=='—') td.textContent=fmt(Math.floor(t.c/DIV[i])); });
   const pct=document.getElementById('biz-tier').value*50; document.getElementById('biz-tier').style.setProperty('--p',pct+'%');
 }
 document.getElementById('biz-tier').addEventListener('input',updateBusiness);
