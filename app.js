@@ -371,13 +371,13 @@ if (document.getElementById('biz-tier')) {
 let period='yearly';
 const BIZ=[ {c:800,m:99,y:79}, {c:1600,m:189,y:149}, {c:3200,m:359,y:289} ];
 const fmt=n=>n.toLocaleString('en-US');
-const DIV=[1,2,4,13,25,30,50]; // credits per item, same order as chart rows
+const DIV=[1,13,25,30,50]; // credits per item, same order as chart rows
 function updateBusiness(){
   const t=BIZ[+document.getElementById('biz-tier').value], k= period==='monthly'?'m':'y';
   document.getElementById('biz-price').textContent=money('$'+t[k]);
   document.getElementById('biz-billed').textContent= period==='monthly'?'Billed monthly':money('$'+fmt(t.y*12)+' billed yearly');
   document.getElementById('biz-credits').textContent=fmt(t.c)+' credits / month';
-  document.getElementById('biz-li').textContent=fmt(t.c)+' standard images, or '+Math.floor(t.c/13)+' short videos';
+  document.getElementById('biz-li').textContent=fmt(t.c)+' images, or '+Math.floor(t.c/13)+' short videos';
   document.getElementById('biz-tier').setAttribute('aria-valuetext',fmt(t.c)+' credits per month');
   document.querySelectorAll('.tier-labels span').forEach(sp=>sp.classList.toggle('on',+sp.dataset.i===+document.getElementById('biz-tier').value));
   const btn=document.getElementById('biz-btn'); btn.dataset.checkout='business_'+t.c+'_'+period; applyCheckout(btn);
