@@ -1098,3 +1098,8 @@
   .gens li .vid-tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--lilac);color:var(--blue-deep);margin-right:6px;vertical-align:1px}
   .gens li .vid-tag.wip{background:#FFF4C2;color:#6B5600}
   .gens li .vid-tag.bad{background:#FDE7E7;color:#9B1C1C}
+
+  /* ---------- Menu: highlight the two generators ---------- */
+  .menu a.hot span{background:linear-gradient(95deg,#FFB49A 0%,#FF8FCB 50%,#B9A8FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+  .menu a.hot:hover span,.menu a.hot[aria-current="page"] span{background:linear-gradient(95deg,#FFC7B3 0%,#FFA8D8 50%,#CFC2FF 100%);-webkit-background-clip:text;background-clip:text}
+  @media (forced-colors:active){.menu a.hot span{color:LinkText;background:none}}
